@@ -25,7 +25,7 @@ $filename = "unshipped_list";
 		group by BD.shouhinNM,BD.tanka order by juchuu_date,shouhinNM";
 	$resulte = $db->SELECT($sql,["uid" => $_SESSION["user_id"], "from" => $from, "to" => $to]);
 
-	log_writer2("\$result",$result,"lv3");
+	log_writer2("\$result",$resulte,"lv3");
 
 	//受注日別未発送商品一覧
 	$sql="SELECT CAST(HD.juchuu_date AS DATE) as order_dt,HD.name,HD.orderNO,HD.sent_flg,HD.yubin,HD.jusho,HD.tel,HD.st_name,HD.st_yubin,HD.st_jusho,HD.st_tel,
@@ -45,7 +45,7 @@ $filename = "unshipped_list";
 	$meisai2="";
 	$ZeiKei="";
 
-	foreach($result as $row){
+	foreach($resulte as $row){
 		$meisai .= "<tr><td>".$row["shouhinNM"]."</td><td class='meisaival'>".number_format($row["tanka"])."</td><td class='meisaival'>".number_format($row["goukei"])."</td><td></td></tr>\n";
 	}
 

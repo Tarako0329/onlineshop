@@ -24,6 +24,7 @@ $sysname="cafe present";
 
 $sql="SELECT * from Users_online where `uid` = :uid";
 $userinfo = $db->SELECT($sql, [":uid" => $uid]);
+$userinfo = $userinfo[0];
 
 $from = $userinfo["yagou"];
 $invoice = $userinfo["invoice"];

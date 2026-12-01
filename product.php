@@ -50,7 +50,7 @@
 
   $dataset = $db->SELECT($sql,["hinmei" => $hinmei]);
 
-
+/*
   $sql = "SELECT 
       online.uid
       ,online.shouhinCD
@@ -64,7 +64,7 @@
     where concat(online.uid,'-',online.shouhinCD) = :hinmei 
     order by online.uid,online.shouhinCD,pic.sort";
   $pic_set = $db->SELECT($sql,["hinmei" => $hinmei]);
-
+*/
   $discription = "販売元:".$dataset[0]["yagou"]."/税込:".$dataset[0]["zeikomikakaku"]."円　".$dataset[0]["short_info"];
   $x_id = !empty($dataset[0]["x_id"])?"&via=".$dataset[0]["x_id"]."&related=".$dataset[0]["x_id"]:"";
 

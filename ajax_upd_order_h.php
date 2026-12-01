@@ -119,7 +119,7 @@ if($rtn !== true){
 
 				$params = [];
 				foreach($Uriage as $row){
-					$NextUriNO = $UriageNO["MAX_URINO"] + 1;
+					$NextUriNO = $UriageNO[0]["MAX_URINO"] + 1;
 					$params["uid"] = $_SESSION["user_id"];
 					$params["UriageNO"]=$NextUriNO;
 					$params["UriDate"]=date("Y-m-d");

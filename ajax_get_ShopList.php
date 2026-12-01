@@ -23,19 +23,7 @@
 	}else{
 		$alert_status = "alert-success";
 		$msg="";
-		/*
-		$sql = "SELECT 
-				um.*
-				,ifnull(sm.sel_cnt,0) as sel_cnt
-				,'' as key2
-			from Users_online um
-			left join (SELECT uid,count(*) as sel_cnt FROM `shouhinMS_online` where status <> 'stop' group by uid) as sm
-			on um.uid = sm.uid
-			where um.uid like :uid 
-			order by RAND()";
 
-		$data = $db->SELECT($sql,["uid" => $_SESSION["user_id"]]);
-		*/
 		$sql = "SELECT 
 				um.*
 				,ifnull(sm.sel_cnt,0) as sel_cnt
