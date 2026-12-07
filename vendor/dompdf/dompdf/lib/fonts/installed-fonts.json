@@ -1,20 +1,20 @@
 {
     "ipag": {
-        "normal": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipag",
-        "bold": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipag",
-        "italic": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipag",
-        "bold_italic": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipag"
+        "normal": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipag",
+        "bold": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipag",
+        "italic": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipag",
+        "bold_italic": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipag"
     },
     "ipagp": {
-        "normal": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipagp",
-        "bold": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipagp",
-        "italic": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipagp",
-        "bold_italic": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipagp"
+        "normal": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipagp",
+        "bold": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipagp",
+        "italic": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipagp",
+        "bold_italic": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/ipagp"
     },
     "kranky": {
-        "normal": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/Kranky-Regular",
-        "bold": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/Kranky-Regular",
-        "italic": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/Kranky-Regular",
-        "bold_italic": "\/home\/pcntfsrg\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/Kranky-Regular"
+        "normal": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/Kranky-Regular",
+        "bold": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/Kranky-Regular",
+        "italic": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/Kranky-Regular",
+        "bold_italic": "\/home\/agqkwikz\/public_html\/onlineshop\/onlineshop\/vendor\/dompdf\/dompdf\/lib\/fonts\/Kranky-Regular"
     }
 }
