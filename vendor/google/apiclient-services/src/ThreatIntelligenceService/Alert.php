@@ -63,19 +63,13 @@ class Alert extends \Google\Collection
    * alert is tracked externally.
    */
   public const STATE_TRACKED_EXTERNALLY = 'TRACKED_EXTERNALLY';
-  protected $collection_key = 'findings';
+  protected $collection_key = 'tags';
   /**
-   * Optional. AI summary of the finding.
+   * Optional. AI summary of the alert.
    *
    * @var string
    */
   public $aiSummary;
-  /**
-   * Output only. Assets that are impacted by this alert.
-   *
-   * @var string[]
-   */
-  public $assets;
   protected $auditType = Audit::class;
   protected $auditDataType = '';
   /**
@@ -153,9 +147,15 @@ class Alert extends \Google\Collection
    * @var string
    */
   public $state;
+  /**
+   * Output only. System taxonomy tags associated with this alert.
+   *
+   * @var string[]
+   */
+  public $tags;
 
   /**
-   * Optional. AI summary of the finding.
+   * Optional. AI summary of the alert.
    *
    * @param string $aiSummary
    */
@@ -169,22 +169,6 @@ class Alert extends \Google\Collection
   public function getAiSummary()
   {
     return $this->aiSummary;
-  }
-  /**
-   * Output only. Assets that are impacted by this alert.
-   *
-   * @param string[] $assets
-   */
-  public function setAssets($assets)
-  {
-    $this->assets = $assets;
-  }
-  /**
-   * @return string[]
-   */
-  public function getAssets()
-  {
-    return $this->assets;
   }
   /**
    * Output only. Audit information for the alert.
@@ -437,6 +421,22 @@ class Alert extends \Google\Collection
   public function getState()
   {
     return $this->state;
+  }
+  /**
+   * Output only. System taxonomy tags associated with this alert.
+   *
+   * @param string[] $tags
+   */
+  public function setTags($tags)
+  {
+    $this->tags = $tags;
+  }
+  /**
+   * @return string[]
+   */
+  public function getTags()
+  {
+    return $this->tags;
   }
 }
 

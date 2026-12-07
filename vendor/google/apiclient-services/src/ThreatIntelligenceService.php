@@ -154,6 +154,16 @@ class ThreatIntelligenceService extends \Google\Service
                   'required' => true,
                 ],
               ],
+            ],'getPassword' => [
+              'path' => 'v1beta/{+name}:getPassword',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
             ],'list' => [
               'path' => 'v1beta/{+parent}/alerts',
               'httpMethod' => 'GET',
@@ -192,26 +202,6 @@ class ThreatIntelligenceService extends \Google\Service
               ],
             ],'read' => [
               'path' => 'v1beta/{+name}:read',
-              'httpMethod' => 'POST',
-              'parameters' => [
-                'name' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-              ],
-            ],'refreshUriStatus' => [
-              'path' => 'v1beta/{+name}:refreshUriStatus',
-              'httpMethod' => 'POST',
-              'parameters' => [
-                'name' => [
-                  'location' => 'path',
-                  'type' => 'string',
-                  'required' => true,
-                ],
-              ],
-            ],'reportAlertUri' => [
-              'path' => 'v1beta/{+name}:reportAlertUri',
               'httpMethod' => 'POST',
               'parameters' => [
                 'name' => [

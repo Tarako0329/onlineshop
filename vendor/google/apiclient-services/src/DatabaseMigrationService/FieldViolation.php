@@ -33,13 +33,13 @@ class FieldViolation extends \Google\Model
    * optional string email = 1; repeated EmailType type = 2; } string full_name
    * = 1; repeated EmailAddress email_addresses = 2; } In this example, in proto
    * `field` could take one of the following values: * `full_name` for a
-   * violation in the `full_name` value * `email_addresses[1].email` for a
+   * violation in the `full_name` value * `email_addresses[0].email` for a
    * violation in the `email` field of the first `email_addresses` message *
-   * `email_addresses[3].type[2]` for a violation in the second `type` value in
+   * `email_addresses[2].type[1]` for a violation in the second `type` value in
    * the third `email_addresses` message. In JSON, the same values are
    * represented as: * `fullName` for a violation in the `fullName` value *
-   * `emailAddresses[1].email` for a violation in the `email` field of the first
-   * `emailAddresses` message * `emailAddresses[3].type[2]` for a violation in
+   * `emailAddresses[0].email` for a violation in the `email` field of the first
+   * `emailAddresses` message * `emailAddresses[2].type[1]` for a violation in
    * the second `type` value in the third `emailAddresses` message.
    *
    * @var string
@@ -48,7 +48,7 @@ class FieldViolation extends \Google\Model
   protected $localizedMessageType = LocalizedMessage::class;
   protected $localizedMessageDataType = '';
   /**
-   * The reason of the field-level error. This is a constant value that
+   * The reason for the field-level error. This is a constant value that
    * identifies the proximate cause of the field-level error. It should uniquely
    * identify the type of the FieldViolation within the scope of the
    * google.rpc.ErrorInfo.domain. This should be at most 63 characters and match
@@ -82,13 +82,13 @@ class FieldViolation extends \Google\Model
    * optional string email = 1; repeated EmailType type = 2; } string full_name
    * = 1; repeated EmailAddress email_addresses = 2; } In this example, in proto
    * `field` could take one of the following values: * `full_name` for a
-   * violation in the `full_name` value * `email_addresses[1].email` for a
+   * violation in the `full_name` value * `email_addresses[0].email` for a
    * violation in the `email` field of the first `email_addresses` message *
-   * `email_addresses[3].type[2]` for a violation in the second `type` value in
+   * `email_addresses[2].type[1]` for a violation in the second `type` value in
    * the third `email_addresses` message. In JSON, the same values are
    * represented as: * `fullName` for a violation in the `fullName` value *
-   * `emailAddresses[1].email` for a violation in the `email` field of the first
-   * `emailAddresses` message * `emailAddresses[3].type[2]` for a violation in
+   * `emailAddresses[0].email` for a violation in the `email` field of the first
+   * `emailAddresses` message * `emailAddresses[2].type[1]` for a violation in
    * the second `type` value in the third `emailAddresses` message.
    *
    * @param string $field
@@ -122,7 +122,7 @@ class FieldViolation extends \Google\Model
     return $this->localizedMessage;
   }
   /**
-   * The reason of the field-level error. This is a constant value that
+   * The reason for the field-level error. This is a constant value that
    * identifies the proximate cause of the field-level error. It should uniquely
    * identify the type of the FieldViolation within the scope of the
    * google.rpc.ErrorInfo.domain. This should be at most 63 characters and match

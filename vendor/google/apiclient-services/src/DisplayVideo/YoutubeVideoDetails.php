@@ -38,13 +38,14 @@ class YoutubeVideoDetails extends \Google\Model
    */
   public $id;
   /**
-   * The reason why the video data is not available.
+   * Output only. The reason why the video data is not available.
    *
    * @var string
    */
   public $unavailableReason;
   /**
-   * Required. The YouTube video asset id. This is ad_asset.ad_asset_id.
+   * Required. The YouTube video asset id. This is the adAssetId of an AdAsset
+   * resource.
    *
    * @var string
    */
@@ -67,7 +68,7 @@ class YoutubeVideoDetails extends \Google\Model
     return $this->id;
   }
   /**
-   * The reason why the video data is not available.
+   * Output only. The reason why the video data is not available.
    *
    * Accepted values: VIDEO_UNAVAILABLE_REASON_UNSPECIFIED,
    * VIDEO_UNAVAILABLE_REASON_PRIVATE, VIDEO_UNAVAILABLE_REASON_DELETED
@@ -86,7 +87,8 @@ class YoutubeVideoDetails extends \Google\Model
     return $this->unavailableReason;
   }
   /**
-   * Required. The YouTube video asset id. This is ad_asset.ad_asset_id.
+   * Required. The YouTube video asset id. This is the adAssetId of an AdAsset
+   * resource.
    *
    * @param string $videoAssetId
    */

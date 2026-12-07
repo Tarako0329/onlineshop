@@ -23,6 +23,8 @@ class DataSourceGcpResourceInfo extends \Google\Model
   protected $alloyDbClusterPropertiesDataType = '';
   protected $cloudSqlInstancePropertiesType = CloudSqlInstanceDataSourceReferenceProperties::class;
   protected $cloudSqlInstancePropertiesDataType = '';
+  protected $filestoreInstancePropertiesType = FilestoreInstanceDataSourceReferenceProperties::class;
+  protected $filestoreInstancePropertiesDataType = '';
   /**
    * Output only. The resource name of the Google Cloud resource. Ex:
    * projects/{project}/zones/{zone}/instances/{instance}
@@ -37,6 +39,8 @@ class DataSourceGcpResourceInfo extends \Google\Model
    * @var string
    */
   public $location;
+  protected $netappVolumePropertiesType = NetAppVolumeDataSourceReferenceProperties::class;
+  protected $netappVolumePropertiesDataType = '';
   /**
    * Output only. The type of the Google Cloud resource. Ex:
    * compute.googleapis.com/Instance
@@ -78,6 +82,22 @@ class DataSourceGcpResourceInfo extends \Google\Model
     return $this->cloudSqlInstanceProperties;
   }
   /**
+   * Output only. The properties of the Filestore instance.
+   *
+   * @param FilestoreInstanceDataSourceReferenceProperties $filestoreInstanceProperties
+   */
+  public function setFilestoreInstanceProperties(FilestoreInstanceDataSourceReferenceProperties $filestoreInstanceProperties)
+  {
+    $this->filestoreInstanceProperties = $filestoreInstanceProperties;
+  }
+  /**
+   * @return FilestoreInstanceDataSourceReferenceProperties
+   */
+  public function getFilestoreInstanceProperties()
+  {
+    return $this->filestoreInstanceProperties;
+  }
+  /**
    * Output only. The resource name of the Google Cloud resource. Ex:
    * projects/{project}/zones/{zone}/instances/{instance}
    *
@@ -110,6 +130,22 @@ class DataSourceGcpResourceInfo extends \Google\Model
   public function getLocation()
   {
     return $this->location;
+  }
+  /**
+   * Output only. The NetApp Volume properties.
+   *
+   * @param NetAppVolumeDataSourceReferenceProperties $netappVolumeProperties
+   */
+  public function setNetappVolumeProperties(NetAppVolumeDataSourceReferenceProperties $netappVolumeProperties)
+  {
+    $this->netappVolumeProperties = $netappVolumeProperties;
+  }
+  /**
+   * @return NetAppVolumeDataSourceReferenceProperties
+   */
+  public function getNetappVolumeProperties()
+  {
+    return $this->netappVolumeProperties;
   }
   /**
    * Output only. The type of the Google Cloud resource. Ex:

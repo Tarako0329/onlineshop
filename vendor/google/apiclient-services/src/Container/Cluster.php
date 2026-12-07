@@ -88,6 +88,8 @@ class Cluster extends \Google\Collection
   protected $conditionsDataType = 'array';
   protected $confidentialNodesType = ConfidentialNodes::class;
   protected $confidentialNodesDataType = '';
+  protected $controlPlaneEgressType = ControlPlaneEgress::class;
+  protected $controlPlaneEgressDataType = '';
   protected $controlPlaneEndpointsConfigType = ControlPlaneEndpointsConfig::class;
   protected $controlPlaneEndpointsConfigDataType = '';
   protected $costManagementConfigType = CostManagementConfig::class;
@@ -99,6 +101,14 @@ class Cluster extends \Google\Collection
    * @var string
    */
   public $createTime;
+  /**
+   * Output only. The current emulated version of the master endpoint. The
+   * version is in minor version format, e.g. 1.30. No value or empty string
+   * means the cluster has no emulated version.
+   *
+   * @var string
+   */
+  public $currentEmulatedVersion;
   /**
    * Output only. The current software version of the master endpoint.
    *
@@ -280,6 +290,8 @@ class Cluster extends \Google\Collection
   public $loggingService;
   protected $maintenancePolicyType = MaintenancePolicy::class;
   protected $maintenancePolicyDataType = '';
+  protected $managedMachineLearningDiagnosticsConfigType = ManagedMachineLearningDiagnosticsConfig::class;
+  protected $managedMachineLearningDiagnosticsConfigDataType = '';
   protected $managedOpentelemetryConfigType = ManagedOpenTelemetryConfig::class;
   protected $managedOpentelemetryConfigDataType = '';
   protected $masterAuthType = MasterAuth::class;
@@ -327,6 +339,8 @@ class Cluster extends \Google\Collection
   protected $networkPolicyDataType = '';
   protected $nodeConfigType = NodeConfig::class;
   protected $nodeConfigDataType = '';
+  protected $nodeCreationConfigType = NodeCreationConfig::class;
+  protected $nodeCreationConfigDataType = '';
   /**
    * Output only. The size of the address space on each node for hosting
    * containers. This is provisioned from within the `container_ipv4_cidr`
@@ -363,6 +377,8 @@ class Cluster extends \Google\Collection
   public $resourceLabels;
   protected $resourceUsageExportConfigType = ResourceUsageExportConfig::class;
   protected $resourceUsageExportConfigDataType = '';
+  protected $rollbackSafeUpgradeType = RollbackSafeUpgrade::class;
+  protected $rollbackSafeUpgradeDataType = '';
   /**
    * Output only. Reserved for future use.
    *
@@ -375,8 +391,12 @@ class Cluster extends \Google\Collection
    * @var bool
    */
   public $satisfiesPzs;
+  protected $scheduleUpgradeConfigType = ScheduleUpgradeConfig::class;
+  protected $scheduleUpgradeConfigDataType = '';
   protected $secretManagerConfigType = SecretManagerConfig::class;
   protected $secretManagerConfigDataType = '';
+  protected $secretSyncConfigType = SecretSyncConfig::class;
+  protected $secretSyncConfigDataType = '';
   protected $securityPostureConfigType = SecurityPostureConfig::class;
   protected $securityPostureConfigDataType = '';
   /**
@@ -633,6 +653,22 @@ class Cluster extends \Google\Collection
     return $this->confidentialNodes;
   }
   /**
+   * Configuration for control plane egress control.
+   *
+   * @param ControlPlaneEgress $controlPlaneEgress
+   */
+  public function setControlPlaneEgress(ControlPlaneEgress $controlPlaneEgress)
+  {
+    $this->controlPlaneEgress = $controlPlaneEgress;
+  }
+  /**
+   * @return ControlPlaneEgress
+   */
+  public function getControlPlaneEgress()
+  {
+    return $this->controlPlaneEgress;
+  }
+  /**
    * Configuration for all cluster's control plane endpoints.
    *
    * @param ControlPlaneEndpointsConfig $controlPlaneEndpointsConfig
@@ -649,7 +685,7 @@ class Cluster extends \Google\Collection
     return $this->controlPlaneEndpointsConfig;
   }
   /**
-   * Configuration for the fine-grained cost management feature.
+   * Configuration for the fine-grained cost allocation feature.
    *
    * @param CostManagementConfig $costManagementConfig
    */
@@ -680,6 +716,24 @@ class Cluster extends \Google\Collection
   public function getCreateTime()
   {
     return $this->createTime;
+  }
+  /**
+   * Output only. The current emulated version of the master endpoint. The
+   * version is in minor version format, e.g. 1.30. No value or empty string
+   * means the cluster has no emulated version.
+   *
+   * @param string $currentEmulatedVersion
+   */
+  public function setCurrentEmulatedVersion($currentEmulatedVersion)
+  {
+    $this->currentEmulatedVersion = $currentEmulatedVersion;
+  }
+  /**
+   * @return string
+   */
+  public function getCurrentEmulatedVersion()
+  {
+    return $this->currentEmulatedVersion;
   }
   /**
    * Output only. The current software version of the master endpoint.
@@ -1197,6 +1251,22 @@ class Cluster extends \Google\Collection
     return $this->maintenancePolicy;
   }
   /**
+   * Configuration for Managed Machine Learning Diagnostics.
+   *
+   * @param ManagedMachineLearningDiagnosticsConfig $managedMachineLearningDiagnosticsConfig
+   */
+  public function setManagedMachineLearningDiagnosticsConfig(ManagedMachineLearningDiagnosticsConfig $managedMachineLearningDiagnosticsConfig)
+  {
+    $this->managedMachineLearningDiagnosticsConfig = $managedMachineLearningDiagnosticsConfig;
+  }
+  /**
+   * @return ManagedMachineLearningDiagnosticsConfig
+   */
+  public function getManagedMachineLearningDiagnosticsConfig()
+  {
+    return $this->managedMachineLearningDiagnosticsConfig;
+  }
+  /**
    * Configuration for Managed OpenTelemetry pipeline.
    *
    * @param ManagedOpenTelemetryConfig $managedOpentelemetryConfig
@@ -1402,6 +1472,22 @@ class Cluster extends \Google\Collection
   public function getNodeConfig()
   {
     return $this->nodeConfig;
+  }
+  /**
+   * Optional. Configuration for Node Creation Mode.
+   *
+   * @param NodeCreationConfig $nodeCreationConfig
+   */
+  public function setNodeCreationConfig(NodeCreationConfig $nodeCreationConfig)
+  {
+    $this->nodeCreationConfig = $nodeCreationConfig;
+  }
+  /**
+   * @return NodeCreationConfig
+   */
+  public function getNodeCreationConfig()
+  {
+    return $this->nodeCreationConfig;
   }
   /**
    * Output only. The size of the address space on each node for hosting
@@ -1612,6 +1698,23 @@ class Cluster extends \Google\Collection
     return $this->resourceUsageExportConfig;
   }
   /**
+   * Optional. The rollback safe upgrade information of the cluster. This field
+   * is used when user manually triggers a rollback safe upgrade.
+   *
+   * @param RollbackSafeUpgrade $rollbackSafeUpgrade
+   */
+  public function setRollbackSafeUpgrade(RollbackSafeUpgrade $rollbackSafeUpgrade)
+  {
+    $this->rollbackSafeUpgrade = $rollbackSafeUpgrade;
+  }
+  /**
+   * @return RollbackSafeUpgrade
+   */
+  public function getRollbackSafeUpgrade()
+  {
+    return $this->rollbackSafeUpgrade;
+  }
+  /**
    * Output only. Reserved for future use.
    *
    * @param bool $satisfiesPzi
@@ -1644,6 +1747,22 @@ class Cluster extends \Google\Collection
     return $this->satisfiesPzs;
   }
   /**
+   * Optional. Configuration for scheduled upgrades.
+   *
+   * @param ScheduleUpgradeConfig $scheduleUpgradeConfig
+   */
+  public function setScheduleUpgradeConfig(ScheduleUpgradeConfig $scheduleUpgradeConfig)
+  {
+    $this->scheduleUpgradeConfig = $scheduleUpgradeConfig;
+  }
+  /**
+   * @return ScheduleUpgradeConfig
+   */
+  public function getScheduleUpgradeConfig()
+  {
+    return $this->scheduleUpgradeConfig;
+  }
+  /**
    * Secret CSI driver configuration.
    *
    * @param SecretManagerConfig $secretManagerConfig
@@ -1658,6 +1777,22 @@ class Cluster extends \Google\Collection
   public function getSecretManagerConfig()
   {
     return $this->secretManagerConfig;
+  }
+  /**
+   * Configuration for sync Secret Manager secrets as k8s secrets.
+   *
+   * @param SecretSyncConfig $secretSyncConfig
+   */
+  public function setSecretSyncConfig(SecretSyncConfig $secretSyncConfig)
+  {
+    $this->secretSyncConfig = $secretSyncConfig;
+  }
+  /**
+   * @return SecretSyncConfig
+   */
+  public function getSecretSyncConfig()
+  {
+    return $this->secretSyncConfig;
   }
   /**
    * Optional. Enable/Disable Security Posture API features for the cluster.

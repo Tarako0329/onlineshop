@@ -19,6 +19,7 @@ namespace Google\Service\ThreatIntelligenceService\Resource;
 
 use Google\Service\ThreatIntelligenceService\Alert;
 use Google\Service\ThreatIntelligenceService\EnumerateAlertFacetsResponse;
+use Google\Service\ThreatIntelligenceService\GetPasswordResponse;
 use Google\Service\ThreatIntelligenceService\ListAlertsResponse;
 use Google\Service\ThreatIntelligenceService\MarkAlertAsBenignRequest;
 use Google\Service\ThreatIntelligenceService\MarkAlertAsDuplicateRequest;
@@ -29,10 +30,6 @@ use Google\Service\ThreatIntelligenceService\MarkAlertAsReadRequest;
 use Google\Service\ThreatIntelligenceService\MarkAlertAsResolvedRequest;
 use Google\Service\ThreatIntelligenceService\MarkAlertAsTrackedExternallyRequest;
 use Google\Service\ThreatIntelligenceService\MarkAlertAsTriagedRequest;
-use Google\Service\ThreatIntelligenceService\RefreshAlertUriStatusRequest;
-use Google\Service\ThreatIntelligenceService\RefreshAlertUriStatusResponse;
-use Google\Service\ThreatIntelligenceService\ReportAlertUriRequest;
-use Google\Service\ThreatIntelligenceService\ReportAlertUriResponse;
 
 /**
  * The "alerts" collection of methods.
@@ -143,6 +140,21 @@ class ProjectsAlerts extends \Google\Service\Resource
     return $this->call('get', [$params], Alert::class);
   }
   /**
+   * Get the decrypted password of an alert. (alerts.getPassword)
+   *
+   * @param string $name Required. Name of the alert to get password for. Format:
+   * projects/{project}/alerts/{alert}
+   * @param array $optParams Optional parameters.
+   * @return GetPasswordResponse
+   * @throws \Google\Service\Exception
+   */
+  public function getPassword($name, $optParams = [])
+  {
+    $params = ['name' => $name];
+    $params = array_merge($params, $optParams);
+    return $this->call('getPassword', [$params], GetPasswordResponse::class);
+  }
+  /**
    * Get a list of alerts that meet the filter criteria.
    * (alerts.listProjectsAlerts)
    *
@@ -150,11 +162,32 @@ class ProjectsAlerts extends \Google\Service\Resource
    * projects/{project}
    * @param array $optParams Optional parameters.
    *
-   * @opt_param string filter Optional. Filter criteria.
+   * @opt_param string filter Optional. Filter criteria. Supported fields for
+   * filtering include: * `audit.create_time` * `audit.creator` *
+   * `audit.update_time` * `audit.updater` *
+   * `detail.data_leak.discovery_document_ids` * `detail.data_leak.severity` *
+   * `detail.detail_type` * `detail.initial_access_broker.discovery_document_ids`
+   * * `detail.initial_access_broker.severity` *
+   * `detail.insider_threat.discovery_document_ids` *
+   * `detail.insider_threat.severity` * `finding_count` *
+   * `priority_analysis.priority_level` * `relevance_analysis.confidence` *
+   * `relevance_analysis.relevance_level` * `relevance_analysis.relevant` *
+   * `severity_analysis.severity_level` * `state` Examples: * `detail.detail_type
+   * = "initial_access_broker"` * `detail.detail_type != "data_leak"` *
+   * `detail.insider_threat.severity = "HIGH"` * `audit.create_time >=
+   * "2026-04-03T00:00:00Z" AND audit.create_time < "2026-04-06T00:00:00Z"` *
+   * `state = "NEW" OR state = "TRIAGED"` * `severity_analysis.severity_level =
+   * "SEVERITY_LEVEL_CRITICAL"`
    * @opt_param string orderBy Optional. Order by criteria in the csv format:
-   * "field1,field2 desc" or "field1,field2" or "field1 asc, field2".
-   * @opt_param int pageSize Optional. Page size.
-   * @opt_param string pageToken Optional. Page token.
+   * "field1, field2 desc" or "field1, field2" or "field1 asc, field2". If a field
+   * is specified without `asc` or `desc`, ascending order is used by default.
+   * Supported fields for ordering are identical to those supported for filtering.
+   * Examples: * `audit.create_time desc` * `audit.update_time asc` *
+   * `audit.create_time desc, severity_analysis.severity_level desc`
+   * @opt_param int pageSize Optional. Page size. Default to 100 alerts per page.
+   * Maximum is 1000 alerts per page.
+   * @opt_param string pageToken Optional. Page token to retrieve the next page of
+   * results.
    * @return ListAlertsResponse
    * @throws \Google\Service\Exception
    */
@@ -195,38 +228,6 @@ class ProjectsAlerts extends \Google\Service\Resource
     $params = ['name' => $name, 'postBody' => $postBody];
     $params = array_merge($params, $optParams);
     return $this->call('read', [$params], Alert::class);
-  }
-  /**
-   * Return the status of a URI submitted to Google WebRisk.
-   * (alerts.refreshUriStatus)
-   *
-   * @param string $name Required. Name of alert to refresh status from WebRisk
-   * @param RefreshAlertUriStatusRequest $postBody
-   * @param array $optParams Optional parameters.
-   * @return RefreshAlertUriStatusResponse
-   * @throws \Google\Service\Exception
-   */
-  public function refreshUriStatus($name, RefreshAlertUriStatusRequest $postBody, $optParams = [])
-  {
-    $params = ['name' => $name, 'postBody' => $postBody];
-    $params = array_merge($params, $optParams);
-    return $this->call('refreshUriStatus', [$params], RefreshAlertUriStatusResponse::class);
-  }
-  /**
-   * Report the URI associated with an alert to Google WebRisk.
-   * (alerts.reportAlertUri)
-   *
-   * @param string $name Required. Name of alert to submit to WebRisk.
-   * @param ReportAlertUriRequest $postBody
-   * @param array $optParams Optional parameters.
-   * @return ReportAlertUriResponse
-   * @throws \Google\Service\Exception
-   */
-  public function reportAlertUri($name, ReportAlertUriRequest $postBody, $optParams = [])
-  {
-    $params = ['name' => $name, 'postBody' => $postBody];
-    $params = array_merge($params, $optParams);
-    return $this->call('reportAlertUri', [$params], ReportAlertUriResponse::class);
   }
   /**
    * Marks an alert to closed state - RESOLVED. (alerts.resolve)

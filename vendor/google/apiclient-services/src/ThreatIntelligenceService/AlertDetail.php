@@ -28,12 +28,12 @@ class AlertDetail extends \Google\Model
    * @var string
    */
   public $detailType;
+  protected $domainMonitoringType = DomainMonitoringAlertDetail::class;
+  protected $domainMonitoringDataType = '';
   protected $initialAccessBrokerType = InitialAccessBrokerAlertDetail::class;
   protected $initialAccessBrokerDataType = '';
   protected $insiderThreatType = InsiderThreatAlertDetail::class;
   protected $insiderThreatDataType = '';
-  protected $suspiciousDomainType = SuspiciousDomainAlertDetail::class;
-  protected $suspiciousDomainDataType = '';
   protected $targetTechnologyType = TargetTechnologyAlertDetail::class;
   protected $targetTechnologyDataType = '';
 
@@ -71,6 +71,22 @@ class AlertDetail extends \Google\Model
     return $this->detailType;
   }
   /**
+   * Domain Monitoring alert detail type.
+   *
+   * @param DomainMonitoringAlertDetail $domainMonitoring
+   */
+  public function setDomainMonitoring(DomainMonitoringAlertDetail $domainMonitoring)
+  {
+    $this->domainMonitoring = $domainMonitoring;
+  }
+  /**
+   * @return DomainMonitoringAlertDetail
+   */
+  public function getDomainMonitoring()
+  {
+    return $this->domainMonitoring;
+  }
+  /**
    * Initial Access Broker alert detail type.
    *
    * @param InitialAccessBrokerAlertDetail $initialAccessBroker
@@ -101,22 +117,6 @@ class AlertDetail extends \Google\Model
   public function getInsiderThreat()
   {
     return $this->insiderThreat;
-  }
-  /**
-   * Domain Monitoring alert detail type.
-   *
-   * @param SuspiciousDomainAlertDetail $suspiciousDomain
-   */
-  public function setSuspiciousDomain(SuspiciousDomainAlertDetail $suspiciousDomain)
-  {
-    $this->suspiciousDomain = $suspiciousDomain;
-  }
-  /**
-   * @return SuspiciousDomainAlertDetail
-   */
-  public function getSuspiciousDomain()
-  {
-    return $this->suspiciousDomain;
   }
   /**
    * Technology Watchlist alert detail type.

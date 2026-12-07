@@ -28,7 +28,8 @@ class Cluster extends \Google\Model
    */
   public $createTime;
   /**
-   * Optional. User-provided description of the cluster.
+   * Optional. A description for your cluster. You can use up to 2,048
+   * characters.
    *
    * @var string
    */
@@ -63,6 +64,12 @@ class Cluster extends \Google\Model
   public $reconciling;
   protected $storageResourcesType = StorageResource::class;
   protected $storageResourcesDataType = 'map';
+  /**
+   * Output only. The globally unique identifier for this Cluster.
+   *
+   * @var string
+   */
+  public $uid;
   /**
    * Output only. Time that the cluster was most recently updated.
    *
@@ -106,7 +113,8 @@ class Cluster extends \Google\Model
     return $this->createTime;
   }
   /**
-   * Optional. User-provided description of the cluster.
+   * Optional. A description for your cluster. You can use up to 2,048
+   * characters.
    *
    * @param string $description
    */
@@ -158,7 +166,7 @@ class Cluster extends \Google\Model
     return $this->name;
   }
   /**
-   * Optional. Network resources available to the cluster. Must contain at most
+   * Optional. Network resources available to the cluster. Must contain exactly
    * one value. Keys specify the ID of the network resource by which it can be
    * referenced elsewhere, and must conform to
    * [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case,
@@ -230,6 +238,22 @@ class Cluster extends \Google\Model
   public function getStorageResources()
   {
     return $this->storageResources;
+  }
+  /**
+   * Output only. The globally unique identifier for this Cluster.
+   *
+   * @param string $uid
+   */
+  public function setUid($uid)
+  {
+    $this->uid = $uid;
+  }
+  /**
+   * @return string
+   */
+  public function getUid()
+  {
+    return $this->uid;
   }
   /**
    * Output only. Time that the cluster was most recently updated.

@@ -132,6 +132,8 @@ class ProjectsLocationsInstances extends \Google\Service\Resource
    * unspecified at most 256 will be returned. The maximum possible value is 2048.
    * @opt_param string pageToken A page token received from a previous
    * ListInstancesRequest.
+   * @opt_param bool showDeleted Optional. Whether to include deleted instances in
+   * the response.
    * @return ListInstancesResponse
    * @throws \Google\Service\Exception
    */

@@ -7,7 +7,7 @@ list of [Google cloud packages](https://cloud.google.com/php/docs/reference) fir
 these are the recommended libraries.
 
 <dl>
-  <dt>Reference Docs</dt><dd><a href="https://googleapis.github.io/google-api-php-client/main/">https://googleapis.github.io/google-api-php-client/main/</a></dd>
+  <dt>Reference Docs</dt><dd><a href="https://googleapis.github.io/google-api-php-client/">https://googleapis.github.io/google-api-php-client/</a></dd>
   <dt>License</dt><dd>Apache 2.0</dd>
 </dl>
 
@@ -25,7 +25,7 @@ For Google Cloud Platform APIs such as [Datastore][cloud-datastore], [Cloud Stor
 [cloud-compute]: https://github.com/googleapis/google-cloud-php-compute
 
 ## Requirements ##
-* [PHP 5.6.0 or higher](https://www.php.net/)
+* [PHP 8.0 or higher](https://www.php.net/)
 
 ## Developer Documentation ##
 
@@ -44,7 +44,16 @@ composer installed.
 Once composer is installed, execute the following command in your project root to install this library:
 
 ```sh
-composer require google/apiclient:^2.12.1
+composer require google/apiclient
+```
+
+If you're facing a timeout error then either increase the timeout for composer by adding the env flag as `COMPOSER_PROCESS_TIMEOUT=600 composer install` or you can put this in the `config` section of the composer schema:
+```
+{
+    "config": {
+        "process-timeout": 600
+    }
+}
 ```
 
 Finally, be sure to include the autoloader:
@@ -65,7 +74,7 @@ you want to keep in `composer.json`:
 ```json
 {
     "require": {
-        "google/apiclient": "^2.12.1"
+        "google/apiclient": "^2.15.0"
     },
     "scripts": {
         "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
@@ -245,9 +254,10 @@ The classes used to call the API in [google-api-php-client-services](https://git
 
 A JSON request to the [Datastore API](https://developers.google.com/apis-explorer/#p/datastore/v1beta3/datastore.projects.runQuery) would look like this:
 
-```json
+```
 POST https://datastore.googleapis.com/v1beta3/projects/YOUR_PROJECT_ID:runQuery?key=YOUR_API_KEY
-
+```
+```json
 {
     "query": {
         "kind": [{
@@ -353,21 +363,16 @@ $response = $httpClient->get('https://www.googleapis.com/plus/v1/people/me');
 It is recommended to use another caching library to improve performance. This can be done by passing a [PSR-6](https://www.php-fig.org/psr/psr-6/) compatible library to the client:
 
 ```php
-use League\Flysystem\Adapter\Local;
-use League\Flysystem\Filesystem;
-use Cache\Adapter\Filesystem\FilesystemCachePool;
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 
-$filesystemAdapter = new Local(__DIR__.'/');
-$filesystem        = new Filesystem($filesystemAdapter);
-
-$cache = new FilesystemCachePool($filesystem);
+$cache = new FilesystemAdapter();
 $client->setCache($cache);
 ```
 
-In this example we use [PHP Cache](http://www.php-cache.com/). Add this to your project with composer:
+In this example we use [Symfony Cache](https://symfony.com/doc/current/components/cache.html). Add this to your project with composer:
 
 ```
-composer require cache/filesystem-adapter
+composer require symfony/cache
 ```
 
 ### Updating Tokens ###

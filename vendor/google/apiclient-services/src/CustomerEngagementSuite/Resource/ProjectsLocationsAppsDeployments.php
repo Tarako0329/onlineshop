@@ -19,6 +19,7 @@ namespace Google\Service\CustomerEngagementSuite\Resource;
 
 use Google\Service\CustomerEngagementSuite\CesEmpty;
 use Google\Service\CustomerEngagementSuite\Deployment;
+use Google\Service\CustomerEngagementSuite\LfA2aV1AgentCard;
 use Google\Service\CustomerEngagementSuite\ListDeploymentsResponse;
 
 /**
@@ -86,6 +87,23 @@ class ProjectsLocationsAppsDeployments extends \Google\Service\Resource
     return $this->call('get', [$params], Deployment::class);
   }
   /**
+   * Gets the extended agent card for the authenticated agent.
+   * (deployments.getExtendedAgentCard)
+   *
+   * @param string $tenant Optional. Opaque routing identifier. Must match the
+   * `tenant` value from the selected `AgentInterface` in the Agent Card when that
+   * field is set.
+   * @param array $optParams Optional parameters.
+   * @return LfA2aV1AgentCard
+   * @throws \Google\Service\Exception
+   */
+  public function getExtendedAgentCard($tenant, $optParams = [])
+  {
+    $params = ['tenant' => $tenant];
+    $params = array_merge($params, $optParams);
+    return $this->call('getExtendedAgentCard', [$params], LfA2aV1AgentCard::class);
+  }
+  /**
    * Lists deployments in the given app.
    * (deployments.listProjectsLocationsAppsDeployments)
    *
@@ -117,7 +135,7 @@ class ProjectsLocationsAppsDeployments extends \Google\Service\Resource
    * Updates the specified deployment. (deployments.patch)
    *
    * @param string $name Identifier. The resource name of the deployment. Format:
-   * projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}
+   * `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}`
    * @param Deployment $postBody
    * @param array $optParams Optional parameters.
    *

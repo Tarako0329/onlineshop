@@ -105,6 +105,10 @@ class AutonomousDatabaseProperties extends \Google\Collection
    */
   public const DB_WORKLOAD_APEX = 'APEX';
   /**
+   * Autonomous Database with the Lakehouse workload type.
+   */
+  public const DB_WORKLOAD_LH = 'LH';
+  /**
    * Unspecified
    */
   public const LICENSE_TYPE_LICENSE_TYPE_UNSPECIFIED = 'LICENSE_TYPE_UNSPECIFIED';
@@ -128,6 +132,10 @@ class AutonomousDatabaseProperties extends \Google\Collection
    * Backup based recovery.
    */
   public const LOCAL_DISASTER_RECOVERY_TYPE_BACKUP_BASED = 'BACKUP_BASED';
+  /**
+   * Local disaster recovery is not available.
+   */
+  public const LOCAL_DISASTER_RECOVERY_TYPE_NOT_AVAILABLE = 'NOT_AVAILABLE';
   /**
    * Default unspecified value.
    */
@@ -497,9 +505,11 @@ class AutonomousDatabaseProperties extends \Google\Collection
    */
   public $isAutoScalingEnabled;
   /**
-   * Output only. This field indicates whether the Autonomous Database has local
-   * (in-region) Data Guard enabled.
+   * Output only. Deprecated: Please use `local_data_guard_enabled` instead.
+   * This field indicates whether the Autonomous Database has local (in-region)
+   * Data Guard enabled.
    *
+   * @deprecated
    * @var bool
    */
   public $isLocalDataGuardEnabled;
@@ -524,12 +534,30 @@ class AutonomousDatabaseProperties extends \Google\Collection
    */
   public $lifecycleDetails;
   /**
-   * Output only. This field indicates the maximum data loss limit for an
+   * Output only. Deprecated: Please use
+   * `local_adg_auto_failover_max_data_loss_limit_duration` instead. This field
+   * indicates the maximum data loss limit for an Autonomous Database, in
+   * seconds.
+   *
+   * @deprecated
+   * @var int
+   */
+  public $localAdgAutoFailoverMaxDataLossLimit;
+  /**
+   * Optional. This field indicates the maximum data loss limit for an
    * Autonomous Database, in seconds.
    *
    * @var int
    */
-  public $localAdgAutoFailoverMaxDataLossLimit;
+  public $localAdgAutoFailoverMaxDataLossLimitDuration;
+  /**
+   * Optional. Indicates whether the Autonomous Database has a local (in-region)
+   * standby database. Not applicable to cross-region Data Guard or dedicated
+   * Exadata infrastructure.
+   *
+   * @var bool
+   */
+  public $localDataGuardEnabled;
   /**
    * Output only. This field indicates the local disaster recovery (DR) type of
    * an Autonomous Database.
@@ -651,6 +679,14 @@ class AutonomousDatabaseProperties extends \Google\Collection
    * @var string
    */
   public $privateEndpointLabel;
+  /**
+   * Optional. Indicates if the Autonomous Database is a refreshable clone. This
+   * field is used in update flow to connect / disconnect a refreshable clone
+   * from its source database.
+   *
+   * @var bool
+   */
+  public $refreshableClone;
   /**
    * Output only. The refresh mode of the cloned Autonomous Database.
    *
@@ -1077,7 +1113,7 @@ class AutonomousDatabaseProperties extends \Google\Collection
   /**
    * Required. Immutable. The workload type of the Autonomous Database.
    *
-   * Accepted values: DB_WORKLOAD_UNSPECIFIED, OLTP, DW, AJD, APEX
+   * Accepted values: DB_WORKLOAD_UNSPECIFIED, OLTP, DW, AJD, APEX, LH
    *
    * @param self::DB_WORKLOAD_* $dbWorkload
    */
@@ -1179,9 +1215,11 @@ class AutonomousDatabaseProperties extends \Google\Collection
     return $this->isAutoScalingEnabled;
   }
   /**
-   * Output only. This field indicates whether the Autonomous Database has local
-   * (in-region) Data Guard enabled.
+   * Output only. Deprecated: Please use `local_data_guard_enabled` instead.
+   * This field indicates whether the Autonomous Database has local (in-region)
+   * Data Guard enabled.
    *
+   * @deprecated
    * @param bool $isLocalDataGuardEnabled
    */
   public function setIsLocalDataGuardEnabled($isLocalDataGuardEnabled)
@@ -1189,6 +1227,7 @@ class AutonomousDatabaseProperties extends \Google\Collection
     $this->isLocalDataGuardEnabled = $isLocalDataGuardEnabled;
   }
   /**
+   * @deprecated
    * @return bool
    */
   public function getIsLocalDataGuardEnabled()
@@ -1249,9 +1288,12 @@ class AutonomousDatabaseProperties extends \Google\Collection
     return $this->lifecycleDetails;
   }
   /**
-   * Output only. This field indicates the maximum data loss limit for an
-   * Autonomous Database, in seconds.
+   * Output only. Deprecated: Please use
+   * `local_adg_auto_failover_max_data_loss_limit_duration` instead. This field
+   * indicates the maximum data loss limit for an Autonomous Database, in
+   * seconds.
    *
+   * @deprecated
    * @param int $localAdgAutoFailoverMaxDataLossLimit
    */
   public function setLocalAdgAutoFailoverMaxDataLossLimit($localAdgAutoFailoverMaxDataLossLimit)
@@ -1259,6 +1301,7 @@ class AutonomousDatabaseProperties extends \Google\Collection
     $this->localAdgAutoFailoverMaxDataLossLimit = $localAdgAutoFailoverMaxDataLossLimit;
   }
   /**
+   * @deprecated
    * @return int
    */
   public function getLocalAdgAutoFailoverMaxDataLossLimit()
@@ -1266,11 +1309,46 @@ class AutonomousDatabaseProperties extends \Google\Collection
     return $this->localAdgAutoFailoverMaxDataLossLimit;
   }
   /**
+   * Optional. This field indicates the maximum data loss limit for an
+   * Autonomous Database, in seconds.
+   *
+   * @param int $localAdgAutoFailoverMaxDataLossLimitDuration
+   */
+  public function setLocalAdgAutoFailoverMaxDataLossLimitDuration($localAdgAutoFailoverMaxDataLossLimitDuration)
+  {
+    $this->localAdgAutoFailoverMaxDataLossLimitDuration = $localAdgAutoFailoverMaxDataLossLimitDuration;
+  }
+  /**
+   * @return int
+   */
+  public function getLocalAdgAutoFailoverMaxDataLossLimitDuration()
+  {
+    return $this->localAdgAutoFailoverMaxDataLossLimitDuration;
+  }
+  /**
+   * Optional. Indicates whether the Autonomous Database has a local (in-region)
+   * standby database. Not applicable to cross-region Data Guard or dedicated
+   * Exadata infrastructure.
+   *
+   * @param bool $localDataGuardEnabled
+   */
+  public function setLocalDataGuardEnabled($localDataGuardEnabled)
+  {
+    $this->localDataGuardEnabled = $localDataGuardEnabled;
+  }
+  /**
+   * @return bool
+   */
+  public function getLocalDataGuardEnabled()
+  {
+    return $this->localDataGuardEnabled;
+  }
+  /**
    * Output only. This field indicates the local disaster recovery (DR) type of
    * an Autonomous Database.
    *
    * Accepted values: LOCAL_DISASTER_RECOVERY_TYPE_UNSPECIFIED, ADG,
-   * BACKUP_BASED
+   * BACKUP_BASED, NOT_AVAILABLE
    *
    * @param self::LOCAL_DISASTER_RECOVERY_TYPE_* $localDisasterRecoveryType
    */
@@ -1591,6 +1669,24 @@ class AutonomousDatabaseProperties extends \Google\Collection
   public function getPrivateEndpointLabel()
   {
     return $this->privateEndpointLabel;
+  }
+  /**
+   * Optional. Indicates if the Autonomous Database is a refreshable clone. This
+   * field is used in update flow to connect / disconnect a refreshable clone
+   * from its source database.
+   *
+   * @param bool $refreshableClone
+   */
+  public function setRefreshableClone($refreshableClone)
+  {
+    $this->refreshableClone = $refreshableClone;
+  }
+  /**
+   * @return bool
+   */
+  public function getRefreshableClone()
+  {
+    return $this->refreshableClone;
   }
   /**
    * Output only. The refresh mode of the cloned Autonomous Database.

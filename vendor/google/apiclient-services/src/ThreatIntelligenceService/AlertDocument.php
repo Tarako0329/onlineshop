@@ -20,7 +20,7 @@ namespace Google\Service\ThreatIntelligenceService;
 class AlertDocument extends \Google\Model
 {
   /**
-   * Output only. AI summary of the finding.
+   * Output only. AI summary of the document.
    *
    * @var string
    */
@@ -37,6 +37,8 @@ class AlertDocument extends \Google\Model
    * @var string
    */
   public $collectionTime;
+  protected $communicationContextType = CommunicationContext::class;
+  protected $communicationContextDataType = '';
   /**
    * Output only. The content of the document.
    *
@@ -44,7 +46,8 @@ class AlertDocument extends \Google\Model
    */
   public $content;
   /**
-   * Output only. The time the document was created.
+   * Output only. The timestamp of the original external publication of the
+   * document.
    *
    * @var string
    */
@@ -96,7 +99,7 @@ class AlertDocument extends \Google\Model
   protected $translationDataType = '';
 
   /**
-   * Output only. AI summary of the finding.
+   * Output only. AI summary of the document.
    *
    * @param string $aiSummary
    */
@@ -144,6 +147,22 @@ class AlertDocument extends \Google\Model
     return $this->collectionTime;
   }
   /**
+   * Output only. Platform identifiers of the message, thread and channel.
+   *
+   * @param CommunicationContext $communicationContext
+   */
+  public function setCommunicationContext(CommunicationContext $communicationContext)
+  {
+    $this->communicationContext = $communicationContext;
+  }
+  /**
+   * @return CommunicationContext
+   */
+  public function getCommunicationContext()
+  {
+    return $this->communicationContext;
+  }
+  /**
    * Output only. The content of the document.
    *
    * @param string $content
@@ -160,7 +179,8 @@ class AlertDocument extends \Google\Model
     return $this->content;
   }
   /**
-   * Output only. The time the document was created.
+   * Output only. The timestamp of the original external publication of the
+   * document.
    *
    * @param string $createTime
    */

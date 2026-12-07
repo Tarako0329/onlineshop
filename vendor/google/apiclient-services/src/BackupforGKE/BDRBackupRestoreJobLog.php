@@ -20,6 +20,18 @@ namespace Google\Service\BackupforGKE;
 class BDRBackupRestoreJobLog extends \Google\Model
 {
   /**
+   * The auto-protection policy that created the backup.
+   *
+   * @var string
+   */
+  public $autoProtectionPolicy;
+  /**
+   * The auto-protection policy binding that created the backup.
+   *
+   * @var string
+   */
+  public $autoProtectionPolicyBinding;
+  /**
    * Backup consistency time.
    *
    * @var string
@@ -58,6 +70,12 @@ class BDRBackupRestoreJobLog extends \Google\Model
    * @var string
    */
   public $backupVaultName;
+  /**
+   * Canonical Data Source Name
+   *
+   * @var string
+   */
+  public $dataSourceName;
   /**
    * End time of the job.
    *
@@ -155,7 +173,51 @@ class BDRBackupRestoreJobLog extends \Google\Model
    * @var string
    */
   public $startTime;
+  /**
+   * The storage tier associated with the backup.
+   *
+   * @var string
+   */
+  public $storageTier;
+  /**
+   * The target resource type for restore jobs.
+   *
+   * @var string
+   */
+  public $targetResourceType;
 
+  /**
+   * The auto-protection policy that created the backup.
+   *
+   * @param string $autoProtectionPolicy
+   */
+  public function setAutoProtectionPolicy($autoProtectionPolicy)
+  {
+    $this->autoProtectionPolicy = $autoProtectionPolicy;
+  }
+  /**
+   * @return string
+   */
+  public function getAutoProtectionPolicy()
+  {
+    return $this->autoProtectionPolicy;
+  }
+  /**
+   * The auto-protection policy binding that created the backup.
+   *
+   * @param string $autoProtectionPolicyBinding
+   */
+  public function setAutoProtectionPolicyBinding($autoProtectionPolicyBinding)
+  {
+    $this->autoProtectionPolicyBinding = $autoProtectionPolicyBinding;
+  }
+  /**
+   * @return string
+   */
+  public function getAutoProtectionPolicyBinding()
+  {
+    return $this->autoProtectionPolicyBinding;
+  }
   /**
    * Backup consistency time.
    *
@@ -254,6 +316,22 @@ class BDRBackupRestoreJobLog extends \Google\Model
   public function getBackupVaultName()
   {
     return $this->backupVaultName;
+  }
+  /**
+   * Canonical Data Source Name
+   *
+   * @param string $dataSourceName
+   */
+  public function setDataSourceName($dataSourceName)
+  {
+    $this->dataSourceName = $dataSourceName;
+  }
+  /**
+   * @return string
+   */
+  public function getDataSourceName()
+  {
+    return $this->dataSourceName;
   }
   /**
    * End time of the job.
@@ -503,6 +581,38 @@ class BDRBackupRestoreJobLog extends \Google\Model
   public function getStartTime()
   {
     return $this->startTime;
+  }
+  /**
+   * The storage tier associated with the backup.
+   *
+   * @param string $storageTier
+   */
+  public function setStorageTier($storageTier)
+  {
+    $this->storageTier = $storageTier;
+  }
+  /**
+   * @return string
+   */
+  public function getStorageTier()
+  {
+    return $this->storageTier;
+  }
+  /**
+   * The target resource type for restore jobs.
+   *
+   * @param string $targetResourceType
+   */
+  public function setTargetResourceType($targetResourceType)
+  {
+    $this->targetResourceType = $targetResourceType;
+  }
+  /**
+   * @return string
+   */
+  public function getTargetResourceType()
+  {
+    return $this->targetResourceType;
   }
 }
 

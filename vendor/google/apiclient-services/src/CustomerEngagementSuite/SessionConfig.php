@@ -28,15 +28,47 @@ class SessionConfig extends \Google\Collection
    */
   public $deployment;
   /**
+   * Optional. Whether to stream text output from the model to the client
+   * incrementally as it is generated. Defaults to `false`. * When disabled, the
+   * model's text output is buffered, and each text output sent to the client is
+   * a complete sentence. Clients can render each text output on a new line. *
+   * When enabled, each text output may contain only part of a sentence. Clients
+   * should concatenate consecutive text outputs to render the complete
+   * response. NOTE: This is only supported for text (non-voice) sessions using
+   * StreamRunSession or BidiRunSession.
+   *
+   * @var bool
+   */
+  public $enableTextStreaming;
+  /**
    * Optional. The entry agent to handle the session. If not specified, the
    * session will be handled by the root agent of the app. Format:
-   * `projects/{project}/locations/{location}/agents/{agent}`
+   * `projects/{project}/locations/{location}/apps/{app}/agents/{agent}`
    *
    * @var string
    */
   public $entryAgent;
+  /**
+   * Optional. Whether to exclude diagnostic info from the session output.
+   *
+   * @var bool
+   */
+  public $excludeDiagnosticInfo;
   protected $historicalContextsType = Message::class;
   protected $historicalContextsDataType = 'array';
+  /**
+   * Optional. Whether to include LLM thought summaries in the session outputs.
+   *
+   * @var bool
+   */
+  public $includeLlmThoughtSummary;
+  /**
+   * Optional. Whether to include intermediate processing update to the client.
+   * If enabled, the update will be sent back in SessionOutput.progress.
+   *
+   * @var bool
+   */
+  public $includeProgressUpdate;
   protected $inputAudioConfigType = InputAudioConfig::class;
   protected $inputAudioConfigDataType = '';
   protected $outputAudioConfigType = OutputAudioConfig::class;
@@ -52,6 +84,13 @@ class SessionConfig extends \Google\Collection
    * @var string
    */
   public $timeZone;
+  /**
+   * Optional. Whether to use tool fakes for the session. If this field is set,
+   * the agent will attempt use tool fakes instead of calling the real tools.
+   *
+   * @var bool
+   */
+  public $useToolFakes;
 
   /**
    * Optional. The deployment of the app to use for the session. Format: `projec
@@ -71,9 +110,32 @@ class SessionConfig extends \Google\Collection
     return $this->deployment;
   }
   /**
+   * Optional. Whether to stream text output from the model to the client
+   * incrementally as it is generated. Defaults to `false`. * When disabled, the
+   * model's text output is buffered, and each text output sent to the client is
+   * a complete sentence. Clients can render each text output on a new line. *
+   * When enabled, each text output may contain only part of a sentence. Clients
+   * should concatenate consecutive text outputs to render the complete
+   * response. NOTE: This is only supported for text (non-voice) sessions using
+   * StreamRunSession or BidiRunSession.
+   *
+   * @param bool $enableTextStreaming
+   */
+  public function setEnableTextStreaming($enableTextStreaming)
+  {
+    $this->enableTextStreaming = $enableTextStreaming;
+  }
+  /**
+   * @return bool
+   */
+  public function getEnableTextStreaming()
+  {
+    return $this->enableTextStreaming;
+  }
+  /**
    * Optional. The entry agent to handle the session. If not specified, the
    * session will be handled by the root agent of the app. Format:
-   * `projects/{project}/locations/{location}/agents/{agent}`
+   * `projects/{project}/locations/{location}/apps/{app}/agents/{agent}`
    *
    * @param string $entryAgent
    */
@@ -87,6 +149,22 @@ class SessionConfig extends \Google\Collection
   public function getEntryAgent()
   {
     return $this->entryAgent;
+  }
+  /**
+   * Optional. Whether to exclude diagnostic info from the session output.
+   *
+   * @param bool $excludeDiagnosticInfo
+   */
+  public function setExcludeDiagnosticInfo($excludeDiagnosticInfo)
+  {
+    $this->excludeDiagnosticInfo = $excludeDiagnosticInfo;
+  }
+  /**
+   * @return bool
+   */
+  public function getExcludeDiagnosticInfo()
+  {
+    return $this->excludeDiagnosticInfo;
   }
   /**
    * Optional. The historical context of the session, including user inputs,
@@ -107,6 +185,39 @@ class SessionConfig extends \Google\Collection
   public function getHistoricalContexts()
   {
     return $this->historicalContexts;
+  }
+  /**
+   * Optional. Whether to include LLM thought summaries in the session outputs.
+   *
+   * @param bool $includeLlmThoughtSummary
+   */
+  public function setIncludeLlmThoughtSummary($includeLlmThoughtSummary)
+  {
+    $this->includeLlmThoughtSummary = $includeLlmThoughtSummary;
+  }
+  /**
+   * @return bool
+   */
+  public function getIncludeLlmThoughtSummary()
+  {
+    return $this->includeLlmThoughtSummary;
+  }
+  /**
+   * Optional. Whether to include intermediate processing update to the client.
+   * If enabled, the update will be sent back in SessionOutput.progress.
+   *
+   * @param bool $includeProgressUpdate
+   */
+  public function setIncludeProgressUpdate($includeProgressUpdate)
+  {
+    $this->includeProgressUpdate = $includeProgressUpdate;
+  }
+  /**
+   * @return bool
+   */
+  public function getIncludeProgressUpdate()
+  {
+    return $this->includeProgressUpdate;
   }
   /**
    * Optional. Configuration for processing the input audio.
@@ -179,6 +290,23 @@ class SessionConfig extends \Google\Collection
   public function getTimeZone()
   {
     return $this->timeZone;
+  }
+  /**
+   * Optional. Whether to use tool fakes for the session. If this field is set,
+   * the agent will attempt use tool fakes instead of calling the real tools.
+   *
+   * @param bool $useToolFakes
+   */
+  public function setUseToolFakes($useToolFakes)
+  {
+    $this->useToolFakes = $useToolFakes;
+  }
+  /**
+   * @return bool
+   */
+  public function getUseToolFakes()
+  {
+    return $this->useToolFakes;
   }
 }
 

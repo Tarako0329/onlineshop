@@ -75,13 +75,13 @@ class Note extends \Google\Collection
    * This represents a secret.
    */
   public const KIND_SECRET = 'SECRET';
-  protected $collection_key = 'relatedUrl';
   /**
-   * The timestamp when the advisory was first published by the source feed.
-   *
-   * @var string
+   * This represents an AI skill analysis.
    */
-  public $advisoryPublishTime;
+  public const KIND_AI_SKILL_ANALYSIS = 'AI_SKILL_ANALYSIS';
+  protected $collection_key = 'relatedUrl';
+  protected $aiSkillAnalysisType = AISkillAnalysisNote::class;
+  protected $aiSkillAnalysisDataType = '';
   protected $attestationType = AttestationNote::class;
   protected $attestationDataType = '';
   protected $buildType = BuildNote::class;
@@ -164,20 +164,20 @@ class Note extends \Google\Collection
   protected $vulnerabilityAssessmentDataType = '';
 
   /**
-   * The timestamp when the advisory was first published by the source feed.
+   * A note describing an AI skill analysis.
    *
-   * @param string $advisoryPublishTime
+   * @param AISkillAnalysisNote $aiSkillAnalysis
    */
-  public function setAdvisoryPublishTime($advisoryPublishTime)
+  public function setAiSkillAnalysis(AISkillAnalysisNote $aiSkillAnalysis)
   {
-    $this->advisoryPublishTime = $advisoryPublishTime;
+    $this->aiSkillAnalysis = $aiSkillAnalysis;
   }
   /**
-   * @return string
+   * @return AISkillAnalysisNote
    */
-  public function getAdvisoryPublishTime()
+  public function getAiSkillAnalysis()
   {
-    return $this->advisoryPublishTime;
+    return $this->aiSkillAnalysis;
   }
   /**
    * A note describing an attestation role.
@@ -330,7 +330,8 @@ class Note extends \Google\Collection
    *
    * Accepted values: NOTE_KIND_UNSPECIFIED, VULNERABILITY, BUILD, IMAGE,
    * PACKAGE, DEPLOYMENT, DISCOVERY, ATTESTATION, UPGRADE, COMPLIANCE,
-   * DSSE_ATTESTATION, VULNERABILITY_ASSESSMENT, SBOM_REFERENCE, SECRET
+   * DSSE_ATTESTATION, VULNERABILITY_ASSESSMENT, SBOM_REFERENCE, SECRET,
+   * AI_SKILL_ANALYSIS
    *
    * @param self::KIND_* $kind
    */

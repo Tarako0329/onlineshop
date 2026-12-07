@@ -216,6 +216,14 @@ class ConnectSettings extends \Google\Collection
    */
   public const DATABASE_VERSION_POSTGRES_18 = 'POSTGRES_18';
   /**
+   * The database version is PostgreSQL 19.
+   */
+  public const DATABASE_VERSION_POSTGRES_19 = 'POSTGRES_19';
+  /**
+   * The database version is PostgreSQL 20.
+   */
+  public const DATABASE_VERSION_POSTGRES_20 = 'POSTGRES_20';
+  /**
    * The database version is SQL Server 2019 Standard.
    */
   public const DATABASE_VERSION_SQLSERVER_2019_STANDARD = 'SQLSERVER_2019_STANDARD';
@@ -286,6 +294,13 @@ class ConnectSettings extends \Google\Collection
    * @var string
    */
   public $backendType;
+  /**
+   * Optional. Output only. Connection name of the Cloud SQL instance used in
+   * connection strings, in the format project:region:instance.
+   *
+   * @var string
+   */
+  public $connectionName;
   /**
    * Custom subject alternative names for the server certificate.
    *
@@ -384,6 +399,23 @@ class ConnectSettings extends \Google\Collection
     return $this->backendType;
   }
   /**
+   * Optional. Output only. Connection name of the Cloud SQL instance used in
+   * connection strings, in the format project:region:instance.
+   *
+   * @param string $connectionName
+   */
+  public function setConnectionName($connectionName)
+  {
+    $this->connectionName = $connectionName;
+  }
+  /**
+   * @return string
+   */
+  public function getConnectionName()
+  {
+    return $this->connectionName;
+  }
+  /**
    * Custom subject alternative names for the server certificate.
    *
    * @param string[] $customSubjectAlternativeNames
@@ -419,10 +451,11 @@ class ConnectSettings extends \Google\Collection
    * SQLSERVER_2017_STANDARD, SQLSERVER_2017_ENTERPRISE, SQLSERVER_2017_EXPRESS,
    * SQLSERVER_2017_WEB, POSTGRES_9_6, POSTGRES_10, POSTGRES_11, POSTGRES_12,
    * POSTGRES_13, POSTGRES_14, POSTGRES_15, POSTGRES_16, POSTGRES_17,
-   * POSTGRES_18, SQLSERVER_2019_STANDARD, SQLSERVER_2019_ENTERPRISE,
-   * SQLSERVER_2019_EXPRESS, SQLSERVER_2019_WEB, SQLSERVER_2022_STANDARD,
-   * SQLSERVER_2022_ENTERPRISE, SQLSERVER_2022_EXPRESS, SQLSERVER_2022_WEB,
-   * SQLSERVER_2025_STANDARD, SQLSERVER_2025_ENTERPRISE, SQLSERVER_2025_EXPRESS
+   * POSTGRES_18, POSTGRES_19, POSTGRES_20, SQLSERVER_2019_STANDARD,
+   * SQLSERVER_2019_ENTERPRISE, SQLSERVER_2019_EXPRESS, SQLSERVER_2019_WEB,
+   * SQLSERVER_2022_STANDARD, SQLSERVER_2022_ENTERPRISE, SQLSERVER_2022_EXPRESS,
+   * SQLSERVER_2022_WEB, SQLSERVER_2025_STANDARD, SQLSERVER_2025_ENTERPRISE,
+   * SQLSERVER_2025_EXPRESS
    *
    * @param self::DATABASE_VERSION_* $databaseVersion
    */

@@ -40,6 +40,12 @@ class CloudRun extends \Google\Service
   /** See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.. */
   const CLOUD_PLATFORM =
       "https://www.googleapis.com/auth/cloud-platform";
+  /** See, edit, configure, and delete your Google Cloud Run data and see the email address for your Google Account. */
+  const RUN =
+      "https://www.googleapis.com/auth/run";
+  /** See your Google Cloud Run data and the email address of your Google Account. */
+  const RUN_READONLY =
+      "https://www.googleapis.com/auth/run.readonly";
 
   public $projects_locations;
   public $projects_locations_builds;
@@ -50,6 +56,7 @@ class CloudRun extends \Google\Service
   public $projects_locations_operations;
   public $projects_locations_services;
   public $projects_locations_services_revisions;
+  public $projects_locations_sourceUploads;
   public $projects_locations_workerPools;
   public $projects_locations_workerPools_revisions;
   public $rootUrlTemplate;
@@ -193,6 +200,20 @@ class CloudRun extends \Google\Service
                   'required' => true,
                 ],
               ],
+            ],'getIamPolicy' => [
+              'path' => 'v2/{+resource}:getIamPolicy',
+              'httpMethod' => 'GET',
+              'parameters' => [
+                'resource' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'options.requestedPolicyVersion' => [
+                  'location' => 'query',
+                  'type' => 'integer',
+                ],
+              ],
             ],'list' => [
               'path' => 'v2/{+parent}/instances',
               'httpMethod' => 'GET',
@@ -215,6 +236,38 @@ class CloudRun extends \Google\Service
                   'type' => 'boolean',
                 ],
               ],
+            ],'patch' => [
+              'path' => 'v2/{+name}',
+              'httpMethod' => 'PATCH',
+              'parameters' => [
+                'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+                'allowMissing' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
+                ],
+                'updateMask' => [
+                  'location' => 'query',
+                  'type' => 'string',
+                ],
+                'validateOnly' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
+                ],
+              ],
+            ],'setIamPolicy' => [
+              'path' => 'v2/{+resource}:setIamPolicy',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'resource' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
             ],'start' => [
               'path' => 'v2/{+name}:start',
               'httpMethod' => 'POST',
@@ -230,6 +283,16 @@ class CloudRun extends \Google\Service
               'httpMethod' => 'POST',
               'parameters' => [
                 'name' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
+                ],
+              ],
+            ],'testIamPermissions' => [
+              'path' => 'v2/{+resource}:testIamPermissions',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'resource' => [
                   'location' => 'path',
                   'type' => 'string',
                   'required' => true,
@@ -673,6 +736,10 @@ class CloudRun extends \Google\Service
                   'location' => 'query',
                   'type' => 'boolean',
                 ],
+                'forceNewRevision' => [
+                  'location' => 'query',
+                  'type' => 'boolean',
+                ],
                 'updateMask' => [
                   'location' => 'query',
                   'type' => 'string',
@@ -775,6 +842,26 @@ class CloudRun extends \Google\Service
                 'showDeleted' => [
                   'location' => 'query',
                   'type' => 'boolean',
+                ],
+              ],
+            ],
+          ]
+        ]
+    );
+    $this->projects_locations_sourceUploads = new CloudRun\Resource\ProjectsLocationsSourceUploads(
+        $this,
+        $this->serviceName,
+        'sourceUploads',
+        [
+          'methods' => [
+            'upload' => [
+              'path' => 'v2/{+parent}:uploadSource',
+              'httpMethod' => 'POST',
+              'parameters' => [
+                'parent' => [
+                  'location' => 'path',
+                  'type' => 'string',
+                  'required' => true,
                 ],
               ],
             ],

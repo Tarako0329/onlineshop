@@ -64,6 +64,16 @@ class WidgetTool extends \Google\Model
    */
   public const WIDGET_TYPE_APPOINTMENT_DETAILS = 'APPOINTMENT_DETAILS';
   /**
+   * Appointment scheduler widget.
+   */
+  public const WIDGET_TYPE_APPOINTMENT_SCHEDULER = 'APPOINTMENT_SCHEDULER';
+  /**
+   * Contact form widget.
+   */
+  public const WIDGET_TYPE_CONTACT_FORM = 'CONTACT_FORM';
+  protected $dataMappingType = WidgetToolDataMapping::class;
+  protected $dataMappingDataType = '';
+  /**
    * Optional. The description of the widget tool.
    *
    * @var string
@@ -77,6 +87,14 @@ class WidgetTool extends \Google\Model
   public $name;
   protected $parametersType = Schema::class;
   protected $parametersDataType = '';
+  protected $textResponseConfigType = WidgetToolTextResponseConfig::class;
+  protected $textResponseConfigDataType = '';
+  /**
+   * Optional. Configuration for rendering the widget.
+   *
+   * @var array[]
+   */
+  public $uiConfig;
   /**
    * Optional. The type of the widget tool. If not specified, the default type
    * will be CUSTOMIZED.
@@ -85,6 +103,23 @@ class WidgetTool extends \Google\Model
    */
   public $widgetType;
 
+  /**
+   * Optional. The mapping that defines how data from a source tool is mapped to
+   * the widget's input parameters.
+   *
+   * @param WidgetToolDataMapping $dataMapping
+   */
+  public function setDataMapping(WidgetToolDataMapping $dataMapping)
+  {
+    $this->dataMapping = $dataMapping;
+  }
+  /**
+   * @return WidgetToolDataMapping
+   */
+  public function getDataMapping()
+  {
+    return $this->dataMapping;
+  }
   /**
    * Optional. The description of the widget tool.
    *
@@ -134,13 +169,45 @@ class WidgetTool extends \Google\Model
     return $this->parameters;
   }
   /**
+   * Optional. Configuration for always-included text responses.
+   *
+   * @param WidgetToolTextResponseConfig $textResponseConfig
+   */
+  public function setTextResponseConfig(WidgetToolTextResponseConfig $textResponseConfig)
+  {
+    $this->textResponseConfig = $textResponseConfig;
+  }
+  /**
+   * @return WidgetToolTextResponseConfig
+   */
+  public function getTextResponseConfig()
+  {
+    return $this->textResponseConfig;
+  }
+  /**
+   * Optional. Configuration for rendering the widget.
+   *
+   * @param array[] $uiConfig
+   */
+  public function setUiConfig($uiConfig)
+  {
+    $this->uiConfig = $uiConfig;
+  }
+  /**
+   * @return array[]
+   */
+  public function getUiConfig()
+  {
+    return $this->uiConfig;
+  }
+  /**
    * Optional. The type of the widget tool. If not specified, the default type
    * will be CUSTOMIZED.
    *
    * Accepted values: WIDGET_TYPE_UNSPECIFIED, CUSTOM, PRODUCT_CAROUSEL,
    * PRODUCT_DETAILS, QUICK_ACTIONS, PRODUCT_COMPARISON,
    * ADVANCED_PRODUCT_DETAILS, SHORT_FORM, OVERALL_SATISFACTION, ORDER_SUMMARY,
-   * APPOINTMENT_DETAILS
+   * APPOINTMENT_DETAILS, APPOINTMENT_SCHEDULER, CONTACT_FORM
    *
    * @param self::WIDGET_TYPE_* $widgetType
    */

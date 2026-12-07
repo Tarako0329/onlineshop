@@ -32,6 +32,13 @@ class ExportAppRequest extends \Google\Model
    */
   public const EXPORT_FORMAT_YAML = 'YAML';
   /**
+   * Optional. The resource name of the app version to export. Format:
+   * `projects/{project}/locations/{location}/apps/{app}/versions/{version}`.
+   *
+   * @var string
+   */
+  public $appVersion;
+  /**
    * Required. The format to export the app in.
    *
    * @var string
@@ -41,12 +48,29 @@ class ExportAppRequest extends \Google\Model
    * Optional. The [Google Cloud
    * Storage](https://cloud.google.com/storage/docs/) URI to which to export the
    * app. The format of this URI must be `gs:`. The exported app archive will be
-   * written directly to the specified GCS object.
+   * written directly to the specified Cloud Storage object.
    *
    * @var string
    */
   public $gcsUri;
 
+  /**
+   * Optional. The resource name of the app version to export. Format:
+   * `projects/{project}/locations/{location}/apps/{app}/versions/{version}`.
+   *
+   * @param string $appVersion
+   */
+  public function setAppVersion($appVersion)
+  {
+    $this->appVersion = $appVersion;
+  }
+  /**
+   * @return string
+   */
+  public function getAppVersion()
+  {
+    return $this->appVersion;
+  }
   /**
    * Required. The format to export the app in.
    *
@@ -69,7 +93,7 @@ class ExportAppRequest extends \Google\Model
    * Optional. The [Google Cloud
    * Storage](https://cloud.google.com/storage/docs/) URI to which to export the
    * app. The format of this URI must be `gs:`. The exported app archive will be
-   * written directly to the specified GCS object.
+   * written directly to the specified Cloud Storage object.
    *
    * @param string $gcsUri
    */

@@ -90,7 +90,7 @@ class GoogleCloudContactcenterinsightsV1Conversation extends \Google\Collection
    */
   public $medium;
   /**
-   * Input only. JSON metadata encoded as a string. This field is primarily used
+   * Optional. JSON metadata encoded as a string. This field is primarily used
    * by Insights integrations with various telephony systems and must be in one
    * of Insight's supported formats.
    *
@@ -114,6 +114,18 @@ class GoogleCloudContactcenterinsightsV1Conversation extends \Google\Collection
   protected $qualityMetadataDataType = '';
   protected $runtimeAnnotationsType = GoogleCloudContactcenterinsightsV1RuntimeAnnotation::class;
   protected $runtimeAnnotationsDataType = 'array';
+  /**
+   * Output only. Whether this resource is zone isolated.
+   *
+   * @var bool
+   */
+  public $satisfiesPzi;
+  /**
+   * Output only. Whether this resource is zone separated.
+   *
+   * @var bool
+   */
+  public $satisfiesPzs;
   /**
    * The time at which the conversation started.
    *
@@ -358,7 +370,7 @@ class GoogleCloudContactcenterinsightsV1Conversation extends \Google\Collection
     return $this->medium;
   }
   /**
-   * Input only. JSON metadata encoded as a string. This field is primarily used
+   * Optional. JSON metadata encoded as a string. This field is primarily used
    * by Insights integrations with various telephony systems and must be in one
    * of Insight's supported formats.
    *
@@ -440,6 +452,38 @@ class GoogleCloudContactcenterinsightsV1Conversation extends \Google\Collection
   public function getRuntimeAnnotations()
   {
     return $this->runtimeAnnotations;
+  }
+  /**
+   * Output only. Whether this resource is zone isolated.
+   *
+   * @param bool $satisfiesPzi
+   */
+  public function setSatisfiesPzi($satisfiesPzi)
+  {
+    $this->satisfiesPzi = $satisfiesPzi;
+  }
+  /**
+   * @return bool
+   */
+  public function getSatisfiesPzi()
+  {
+    return $this->satisfiesPzi;
+  }
+  /**
+   * Output only. Whether this resource is zone separated.
+   *
+   * @param bool $satisfiesPzs
+   */
+  public function setSatisfiesPzs($satisfiesPzs)
+  {
+    $this->satisfiesPzs = $satisfiesPzs;
+  }
+  /**
+   * @return bool
+   */
+  public function getSatisfiesPzs()
+  {
+    return $this->satisfiesPzs;
   }
   /**
    * The time at which the conversation started.

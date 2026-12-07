@@ -19,7 +19,7 @@ namespace Google\Service\CustomerEngagementSuite;
 
 class Agent extends \Google\Collection
 {
-  protected $collection_key = 'transferRules';
+  protected $collection_key = 'validationErrors';
   protected $afterAgentCallbacksType = Callback::class;
   protected $afterAgentCallbacksDataType = 'array';
   protected $afterModelCallbacksType = Callback::class;
@@ -96,6 +96,8 @@ class Agent extends \Google\Collection
    * @var string
    */
   public $name;
+  protected $remoteA2aAgentType = AgentRemoteA2aAgent::class;
+  protected $remoteA2aAgentDataType = '';
   protected $remoteDialogflowAgentType = AgentRemoteDialogflowAgent::class;
   protected $remoteDialogflowAgentDataType = '';
   /**
@@ -115,6 +117,13 @@ class Agent extends \Google\Collection
    * @var string
    */
   public $updateTime;
+  /**
+   * Output only. Misconfigurations or errors in the agent that may affect agent
+   * quality.
+   *
+   * @var string[]
+   */
+  public $validationErrors;
 
   /**
    * Optional. The callbacks to execute after the agent is called. The provided
@@ -417,6 +426,23 @@ class Agent extends \Google\Collection
     return $this->name;
   }
   /**
+   * Optional. The remote [A2A](https://github.com/a2aproject/A2A) agent to be
+   * used for the agent execution.
+   *
+   * @param AgentRemoteA2aAgent $remoteA2aAgent
+   */
+  public function setRemoteA2aAgent(AgentRemoteA2aAgent $remoteA2aAgent)
+  {
+    $this->remoteA2aAgent = $remoteA2aAgent;
+  }
+  /**
+   * @return AgentRemoteA2aAgent
+   */
+  public function getRemoteA2aAgent()
+  {
+    return $this->remoteA2aAgent;
+  }
+  /**
    * Optional. The remote
    * [Dialogflow](https://cloud.google.com/dialogflow/cx/docs/concept/console-
    * conversational-agents) agent to be used for the agent execution. If this
@@ -503,6 +529,23 @@ class Agent extends \Google\Collection
   public function getUpdateTime()
   {
     return $this->updateTime;
+  }
+  /**
+   * Output only. Misconfigurations or errors in the agent that may affect agent
+   * quality.
+   *
+   * @param string[] $validationErrors
+   */
+  public function setValidationErrors($validationErrors)
+  {
+    $this->validationErrors = $validationErrors;
+  }
+  /**
+   * @return string[]
+   */
+  public function getValidationErrors()
+  {
+    return $this->validationErrors;
   }
 }
 

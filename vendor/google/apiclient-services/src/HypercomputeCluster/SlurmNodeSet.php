@@ -21,7 +21,7 @@ class SlurmNodeSet extends \Google\Collection
 {
   protected $collection_key = 'storageConfigs';
   /**
-   * Optional. ID of the compute resource on which this nodeset will run. Must
+   * Required. The ID of the compute resource on which this nodeset runs. Must
    * match a key in the cluster's compute_resources.
    *
    * @var string
@@ -30,10 +30,10 @@ class SlurmNodeSet extends \Google\Collection
   protected $computeInstanceType = ComputeInstanceSlurmNodeSet::class;
   protected $computeInstanceDataType = '';
   /**
-   * Required. Identifier for the nodeset, which allows it to be referenced by
-   * partitions. Must conform to
-   * [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case,
-   * alphanumeric, and at most 63 characters).
+   * Required. The ID for the nodeset, which allows it to be referenced by
+   * cluster partitions. The nodeset ID must start with a lowercase letter
+   * (`a`-`z`), use only lowercase letters or numbers, and contain up to 15
+   * characters. For example, specify `nodeset001`.
    *
    * @var string
    */
@@ -60,7 +60,7 @@ class SlurmNodeSet extends \Google\Collection
   protected $storageConfigsDataType = 'array';
 
   /**
-   * Optional. ID of the compute resource on which this nodeset will run. Must
+   * Required. The ID of the compute resource on which this nodeset runs. Must
    * match a key in the cluster's compute_resources.
    *
    * @param string $computeId
@@ -94,10 +94,10 @@ class SlurmNodeSet extends \Google\Collection
     return $this->computeInstance;
   }
   /**
-   * Required. Identifier for the nodeset, which allows it to be referenced by
-   * partitions. Must conform to
-   * [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034) (lower-case,
-   * alphanumeric, and at most 63 characters).
+   * Required. The ID for the nodeset, which allows it to be referenced by
+   * cluster partitions. The nodeset ID must start with a lowercase letter
+   * (`a`-`z`), use only lowercase letters or numbers, and contain up to 15
+   * characters. For example, specify `nodeset001`.
    *
    * @param string $id
    */

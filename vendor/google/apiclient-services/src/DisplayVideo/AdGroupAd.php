@@ -52,7 +52,7 @@ class AdGroupAd extends \Google\Collection
    */
   public $adGroupAdId;
   /**
-   * Required. The unique ID of the ad group that the ad belongs to.
+   * Required. Immutable. The unique ID of the ad group that the ad belongs to.
    *
    * @var string
    */
@@ -71,6 +71,16 @@ class AdGroupAd extends \Google\Collection
   protected $audioAdDataType = '';
   protected $bumperAdType = BumperAd::class;
   protected $bumperAdDataType = '';
+  protected $dcmTrackingInfoType = DcmTrackingInfo::class;
+  protected $dcmTrackingInfoDataType = '';
+  protected $demandGenCarouselAdType = DemandGenCarouselAd::class;
+  protected $demandGenCarouselAdDataType = '';
+  protected $demandGenImageAdType = DemandGenImageAd::class;
+  protected $demandGenImageAdDataType = '';
+  protected $demandGenProductAdType = DemandGenProductAd::class;
+  protected $demandGenProductAdDataType = '';
+  protected $demandGenVideoAdType = DemandGenVideoAd::class;
+  protected $demandGenVideoAdDataType = '';
   /**
    * Required. The display name of the ad. Must be UTF-8 encoded with a maximum
    * size of 255 bytes.
@@ -120,7 +130,7 @@ class AdGroupAd extends \Google\Collection
     return $this->adGroupAdId;
   }
   /**
-   * Required. The unique ID of the ad group that the ad belongs to.
+   * Required. Immutable. The unique ID of the ad group that the ad belongs to.
    *
    * @param string $adGroupId
    */
@@ -202,7 +212,7 @@ class AdGroupAd extends \Google\Collection
     return $this->audioAd;
   }
   /**
-   * Output only. Details of a [non-skippable short video
+   * Optional. Details of a [non-skippable short video
    * ad](//support.google.com/displayvideo/answer/6274216), equal to or less
    * than 6 seconds, used for reach.
    *
@@ -218,6 +228,91 @@ class AdGroupAd extends \Google\Collection
   public function getBumperAd()
   {
     return $this->bumperAd;
+  }
+  /**
+   * Optional. The DCM tracking ad info. To remove the DCM tracking ad info,
+   * please leave this field empty.
+   *
+   * @param DcmTrackingInfo $dcmTrackingInfo
+   */
+  public function setDcmTrackingInfo(DcmTrackingInfo $dcmTrackingInfo)
+  {
+    $this->dcmTrackingInfo = $dcmTrackingInfo;
+  }
+  /**
+   * @return DcmTrackingInfo
+   */
+  public function getDcmTrackingInfo()
+  {
+    return $this->dcmTrackingInfo;
+  }
+  /**
+   * Optional. Details of a [Demand Gen carousel ad](//support.google.com/displa
+   * yvideo/answer/15598924?&sjid=11207068802760924844-NC#CarouselAd).
+   *
+   * @param DemandGenCarouselAd $demandGenCarouselAd
+   */
+  public function setDemandGenCarouselAd(DemandGenCarouselAd $demandGenCarouselAd)
+  {
+    $this->demandGenCarouselAd = $demandGenCarouselAd;
+  }
+  /**
+   * @return DemandGenCarouselAd
+   */
+  public function getDemandGenCarouselAd()
+  {
+    return $this->demandGenCarouselAd;
+  }
+  /**
+   * Optional. Details of a [Demand Gen image ad](//support.google.com/displayvi
+   * deo/answer/15598924?&sjid=11207068802760924844-NC#ImageAd).
+   *
+   * @param DemandGenImageAd $demandGenImageAd
+   */
+  public function setDemandGenImageAd(DemandGenImageAd $demandGenImageAd)
+  {
+    $this->demandGenImageAd = $demandGenImageAd;
+  }
+  /**
+   * @return DemandGenImageAd
+   */
+  public function getDemandGenImageAd()
+  {
+    return $this->demandGenImageAd;
+  }
+  /**
+   * Optional. Details of a [Demand Gen product ad](//support.google.com/display
+   * video/answer/15598924?&sjid=11207068802760924844-NC#Product-onlyAd).
+   *
+   * @param DemandGenProductAd $demandGenProductAd
+   */
+  public function setDemandGenProductAd(DemandGenProductAd $demandGenProductAd)
+  {
+    $this->demandGenProductAd = $demandGenProductAd;
+  }
+  /**
+   * @return DemandGenProductAd
+   */
+  public function getDemandGenProductAd()
+  {
+    return $this->demandGenProductAd;
+  }
+  /**
+   * Optional. Details of a [Demand Gen video ad](//support.google.com/displayvi
+   * deo/answer/15598924?&sjid=11207068802760924844-NC#VideoAd).
+   *
+   * @param DemandGenVideoAd $demandGenVideoAd
+   */
+  public function setDemandGenVideoAd(DemandGenVideoAd $demandGenVideoAd)
+  {
+    $this->demandGenVideoAd = $demandGenVideoAd;
+  }
+  /**
+   * @return DemandGenVideoAd
+   */
+  public function getDemandGenVideoAd()
+  {
+    return $this->demandGenVideoAd;
   }
   /**
    * Required. The display name of the ad. Must be UTF-8 encoded with a maximum
@@ -273,7 +368,7 @@ class AdGroupAd extends \Google\Collection
     return $this->entityStatus;
   }
   /**
-   * Output only. Details of an [in-stream ad skippable after 5
+   * Optional. Details of an [in-stream ad skippable after 5
    * seconds](//support.google.com/displayvideo/answer/6274216), used for brand
    * awareness or reach marketing objectives.
    *
@@ -324,7 +419,7 @@ class AdGroupAd extends \Google\Collection
     return $this->name;
   }
   /**
-   * Output only. Details of a [non-skippable short in-stream video
+   * Optional. Details of a [non-skippable short in-stream video
    * ad](//support.google.com/displayvideo/answer/6274216), between 6 and 15
    * seconds, used for reach marketing objectives.
    *
@@ -360,7 +455,7 @@ class AdGroupAd extends \Google\Collection
     return $this->videoDiscoverAd;
   }
   /**
-   * Output only. Details of an [ad used in a video action
+   * Optional. Details of an [ad used in a video action
    * campaign](//support.google.com/google-ads/answer/10147229) to drive actions
    * to the business, service or product.
    *

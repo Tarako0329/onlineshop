@@ -19,25 +19,30 @@ namespace Google\Service\ThreatIntelligenceService;
 
 class InsiderThreatAlertDetail extends \Google\Collection
 {
-  protected $collection_key = 'discoveryDocumentIds';
+  protected $collection_key = 'discoveryDocuments';
   /**
-   * Required. Array of ids to accommodate multiple discovery documents
+   * Optional. Deprecated: Use `discovery_documents` instead. Array of ids to
+   * accommodate multiple discovery documents.
    *
+   * @deprecated
    * @var string[]
    */
   public $discoveryDocumentIds;
+  protected $discoveryDocumentsType = DiscoveryDocument::class;
+  protected $discoveryDocumentsDataType = 'array';
   /**
-   * Required. InsiderThreat specific severity This will be the string
-   * representation of the InsiderThreatFindingDetail.Severityenum. (e.g.,
-   * "LOW", "MEDIUM", "HIGH", "CRITICAL")
+   * Required. The severity of the Insider Threat alert. Allowed values are: *
+   * `LOW` * `MEDIUM` * `HIGH` * `CRITICAL`
    *
    * @var string
    */
   public $severity;
 
   /**
-   * Required. Array of ids to accommodate multiple discovery documents
+   * Optional. Deprecated: Use `discovery_documents` instead. Array of ids to
+   * accommodate multiple discovery documents.
    *
+   * @deprecated
    * @param string[] $discoveryDocumentIds
    */
   public function setDiscoveryDocumentIds($discoveryDocumentIds)
@@ -45,6 +50,7 @@ class InsiderThreatAlertDetail extends \Google\Collection
     $this->discoveryDocumentIds = $discoveryDocumentIds;
   }
   /**
+   * @deprecated
    * @return string[]
    */
   public function getDiscoveryDocumentIds()
@@ -52,9 +58,24 @@ class InsiderThreatAlertDetail extends \Google\Collection
     return $this->discoveryDocumentIds;
   }
   /**
-   * Required. InsiderThreat specific severity This will be the string
-   * representation of the InsiderThreatFindingDetail.Severityenum. (e.g.,
-   * "LOW", "MEDIUM", "HIGH", "CRITICAL")
+   * Output only. New structured metadata payload.
+   *
+   * @param DiscoveryDocument[] $discoveryDocuments
+   */
+  public function setDiscoveryDocuments($discoveryDocuments)
+  {
+    $this->discoveryDocuments = $discoveryDocuments;
+  }
+  /**
+   * @return DiscoveryDocument[]
+   */
+  public function getDiscoveryDocuments()
+  {
+    return $this->discoveryDocuments;
+  }
+  /**
+   * Required. The severity of the Insider Threat alert. Allowed values are: *
+   * `LOW` * `MEDIUM` * `HIGH` * `CRITICAL`
    *
    * @param string $severity
    */

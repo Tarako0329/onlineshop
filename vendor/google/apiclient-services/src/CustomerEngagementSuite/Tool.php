@@ -34,6 +34,8 @@ class Tool extends \Google\Model
    * tool is executing.
    */
   public const EXECUTION_TYPE_ASYNCHRONOUS = 'ASYNCHRONOUS';
+  protected $agentToolType = AgentTool::class;
+  protected $agentToolDataType = '';
   protected $clientFunctionType = ClientFunction::class;
   protected $clientFunctionDataType = '';
   protected $connectorToolType = ConnectorTool::class;
@@ -82,12 +84,12 @@ class Tool extends \Google\Model
   protected $mcpToolType = McpTool::class;
   protected $mcpToolDataType = '';
   /**
-   * Identifier. The unique identifier of the tool. Format: -
-   * `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` for ##
-   * standalone tools. `projects/{project}/locations/{location}/apps/{app}/tools
-   * ets/{toolset}/tools/{tool}` for tools retrieved from a toolset. These tools
-   * are dynamic and output-only, they cannot be referenced directly where a
-   * tool is expected.
+   * Identifier. The resource name of the tool. Format: *
+   * `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` for
+   * standalone tools. * `projects/{project}/locations/{location}/apps/{app}/too
+   * lsets/{toolset}/tools/{tool}` for tools retrieved from a toolset. These
+   * tools are dynamic and output-only; they cannot be referenced directly where
+   * a tool is expected.
    *
    * @var string
    */
@@ -96,8 +98,25 @@ class Tool extends \Google\Model
   protected $openApiToolDataType = '';
   protected $pythonFunctionType = PythonFunction::class;
   protected $pythonFunctionDataType = '';
+  /**
+   * Output only. Indicates whether the tool is read-only. If true, the tool
+   * cannot be modified by the user.
+   *
+   * @var bool
+   */
+  public $readOnly;
+  protected $remoteAgentToolType = RemoteAgentTool::class;
+  protected $remoteAgentToolDataType = '';
   protected $systemToolType = SystemTool::class;
   protected $systemToolDataType = '';
+  /**
+   * Optional. The timeout for the tool execution. If not set, the default
+   * timeout is 30 seconds for `SYNCHRONOUS` tools and 60 seconds for
+   * `ASYNCHRONOUS` tools.
+   *
+   * @var string
+   */
+  public $timeout;
   protected $toolFakeConfigType = ToolFakeConfig::class;
   protected $toolFakeConfigDataType = '';
   /**
@@ -109,6 +128,22 @@ class Tool extends \Google\Model
   protected $widgetToolType = WidgetTool::class;
   protected $widgetToolDataType = '';
 
+  /**
+   * Optional. The agent tool.
+   *
+   * @param AgentTool $agentTool
+   */
+  public function setAgentTool(AgentTool $agentTool)
+  {
+    $this->agentTool = $agentTool;
+  }
+  /**
+   * @return AgentTool
+   */
+  public function getAgentTool()
+  {
+    return $this->agentTool;
+  }
   /**
    * Optional. The client function.
    *
@@ -294,12 +329,12 @@ class Tool extends \Google\Model
     return $this->mcpTool;
   }
   /**
-   * Identifier. The unique identifier of the tool. Format: -
-   * `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` for ##
-   * standalone tools. `projects/{project}/locations/{location}/apps/{app}/tools
-   * ets/{toolset}/tools/{tool}` for tools retrieved from a toolset. These tools
-   * are dynamic and output-only, they cannot be referenced directly where a
-   * tool is expected.
+   * Identifier. The resource name of the tool. Format: *
+   * `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` for
+   * standalone tools. * `projects/{project}/locations/{location}/apps/{app}/too
+   * lsets/{toolset}/tools/{tool}` for tools retrieved from a toolset. These
+   * tools are dynamic and output-only; they cannot be referenced directly where
+   * a tool is expected.
    *
    * @param string $name
    */
@@ -347,6 +382,39 @@ class Tool extends \Google\Model
     return $this->pythonFunction;
   }
   /**
+   * Output only. Indicates whether the tool is read-only. If true, the tool
+   * cannot be modified by the user.
+   *
+   * @param bool $readOnly
+   */
+  public function setReadOnly($readOnly)
+  {
+    $this->readOnly = $readOnly;
+  }
+  /**
+   * @return bool
+   */
+  public function getReadOnly()
+  {
+    return $this->readOnly;
+  }
+  /**
+   * Optional. The remote agent tool.
+   *
+   * @param RemoteAgentTool $remoteAgentTool
+   */
+  public function setRemoteAgentTool(RemoteAgentTool $remoteAgentTool)
+  {
+    $this->remoteAgentTool = $remoteAgentTool;
+  }
+  /**
+   * @return RemoteAgentTool
+   */
+  public function getRemoteAgentTool()
+  {
+    return $this->remoteAgentTool;
+  }
+  /**
    * Optional. The system tool.
    *
    * @param SystemTool $systemTool
@@ -361,6 +429,24 @@ class Tool extends \Google\Model
   public function getSystemTool()
   {
     return $this->systemTool;
+  }
+  /**
+   * Optional. The timeout for the tool execution. If not set, the default
+   * timeout is 30 seconds for `SYNCHRONOUS` tools and 60 seconds for
+   * `ASYNCHRONOUS` tools.
+   *
+   * @param string $timeout
+   */
+  public function setTimeout($timeout)
+  {
+    $this->timeout = $timeout;
+  }
+  /**
+   * @return string
+   */
+  public function getTimeout()
+  {
+    return $this->timeout;
   }
   /**
    * Optional. Configuration for tool behavior in fake mode.

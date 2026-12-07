@@ -99,12 +99,24 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
   protected $crowdingSpecsDataType = 'array';
   protected $customFineTuningSpecType = GoogleCloudDiscoveryengineV1alphaCustomFineTuningSpec::class;
   protected $customFineTuningSpecDataType = '';
+  protected $customRankingParamsType = GoogleCloudDiscoveryengineV1alphaSearchRequestCustomRankingParams::class;
+  protected $customRankingParamsDataType = '';
   protected $dataStoreSpecsType = GoogleCloudDiscoveryengineV1alphaSearchRequestDataStoreSpec::class;
   protected $dataStoreSpecsDataType = 'array';
   protected $displaySpecType = GoogleCloudDiscoveryengineV1alphaSearchRequestDisplaySpec::class;
   protected $displaySpecDataType = '';
   protected $embeddingSpecType = GoogleCloudDiscoveryengineV1alphaSearchRequestEmbeddingSpec::class;
   protected $embeddingSpecDataType = '';
+  /**
+   * Optional. The entity for customers that may run multiple different
+   * entities, domains, sites or regions, for example, "Google US", "Google
+   * Ads", "Waymo", "google.com", "youtube.com", etc. If this is set, it should
+   * be exactly matched with UserEvent.entity to get search results boosted by
+   * entity.
+   *
+   * @var string
+   */
+  public $entity;
   protected $facetSpecsType = GoogleCloudDiscoveryengineV1alphaSearchRequestFacetSpec::class;
   protected $facetSpecsDataType = 'array';
   /**
@@ -139,9 +151,8 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
   protected $naturalLanguageQueryUnderstandingSpecDataType = '';
   /**
    * Optional. The maximum number of results to retrieve from each data store.
-   * If not specified, it will use the
-   * SearchRequest.data_store_specs.num_results if provided, otherwise there is
-   * no limit.
+   * If not specified, it will use the SearchRequest.DataStoreSpec.num_results
+   * if provided, otherwise there is no limit.
    *
    * @var int
    */
@@ -292,7 +303,15 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
    * updated, a floating-point number (e.g., 0.25 means 15 minutes). *
    * `topicality_rank`: topicality adjustment as a rank. Uses proprietary Google
    * model to determine the keyword-based overlap between the query and the
-   * document. * `base_rank`: the default rank of the result
+   * document. * `base_rank`: the default rank of the result *
+   * `media_actor_match`: whether the media actor matches the query *
+   * `media_director_match`: whether the media director matches the query *
+   * `media_genre_match`: whether the media genre matches the query *
+   * `media_language_match`: whether the media language matches the query *
+   * `media_title_match`: whether the media title matches the query *
+   * `media_prefix_similarity_rank`: prefix similarity rank for media results *
+   * `media_semantic_similarity_rank`: semantic similarity rank for media
+   * results
    *
    * @var string
    */
@@ -359,9 +378,7 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
    * Example #2 (coordination between /search API calls and /answer API calls):
    * Call /answer API with the session ID generated in the first call. Here, the
    * answer generation happens in the context of the search results from the
-   * first search call. Multi-turn Search feature is currently at private GA
-   * stage. Please use v1alpha or v1beta version instead before we launch this
-   * feature to public GA. Or ask for allowlisting through Google Support team.
+   * first search call.
    *
    * @var string
    */
@@ -530,10 +547,31 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
     return $this->customFineTuningSpec;
   }
   /**
+   * Optional. Optional configuration for the Custom Ranking feature.
+   *
+   * @param GoogleCloudDiscoveryengineV1alphaSearchRequestCustomRankingParams $customRankingParams
+   */
+  public function setCustomRankingParams(GoogleCloudDiscoveryengineV1alphaSearchRequestCustomRankingParams $customRankingParams)
+  {
+    $this->customRankingParams = $customRankingParams;
+  }
+  /**
+   * @return GoogleCloudDiscoveryengineV1alphaSearchRequestCustomRankingParams
+   */
+  public function getCustomRankingParams()
+  {
+    return $this->customRankingParams;
+  }
+  /**
    * Specifications that define the specific DataStores to be searched, along
    * with configurations for those data stores. This is only considered for
    * Engines with multiple data stores. For engines with a single data store,
-   * the specs directly under SearchRequest should be used.
+   * the specs directly under SearchRequest should be used. On an engine with
+   * multiple data stores, this field is optional. If it's empty, all of the
+   * engine's data stores are searched (blended search). Unless it specifies
+   * exactly one data store, some request fields, such as `order_by` and
+   * `query_expansion_spec`, aren't supported and return an `INVALID_ARGUMENT`
+   * error.
    *
    * @param GoogleCloudDiscoveryengineV1alphaSearchRequestDataStoreSpec[] $dataStoreSpecs
    */
@@ -586,6 +624,26 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
   public function getEmbeddingSpec()
   {
     return $this->embeddingSpec;
+  }
+  /**
+   * Optional. The entity for customers that may run multiple different
+   * entities, domains, sites or regions, for example, "Google US", "Google
+   * Ads", "Waymo", "google.com", "youtube.com", etc. If this is set, it should
+   * be exactly matched with UserEvent.entity to get search results boosted by
+   * entity.
+   *
+   * @param string $entity
+   */
+  public function setEntity($entity)
+  {
+    $this->entity = $entity;
+  }
+  /**
+   * @return string
+   */
+  public function getEntity()
+  {
+    return $this->entity;
   }
   /**
    * Facet specifications for faceted search. If empty, no facets are returned.
@@ -690,9 +748,8 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
   }
   /**
    * Optional. The maximum number of results to retrieve from each data store.
-   * If not specified, it will use the
-   * SearchRequest.data_store_specs.num_results if provided, otherwise there is
-   * no limit.
+   * If not specified, it will use the SearchRequest.DataStoreSpec.num_results
+   * if provided, otherwise there is no limit.
    *
    * @param int $numResultsPerDataStore
    */
@@ -965,7 +1022,15 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
    * updated, a floating-point number (e.g., 0.25 means 15 minutes). *
    * `topicality_rank`: topicality adjustment as a rank. Uses proprietary Google
    * model to determine the keyword-based overlap between the query and the
-   * document. * `base_rank`: the default rank of the result
+   * document. * `base_rank`: the default rank of the result *
+   * `media_actor_match`: whether the media actor matches the query *
+   * `media_director_match`: whether the media director matches the query *
+   * `media_genre_match`: whether the media genre matches the query *
+   * `media_language_match`: whether the media language matches the query *
+   * `media_title_match`: whether the media title matches the query *
+   * `media_prefix_similarity_rank`: prefix similarity rank for media results *
+   * `media_semantic_similarity_rank`: semantic similarity rank for media
+   * results
    *
    * @param string $rankingExpression
    */
@@ -1159,9 +1224,7 @@ class GoogleCloudDiscoveryengineV1alphaSearchRequest extends \Google\Collection
    * Example #2 (coordination between /search API calls and /answer API calls):
    * Call /answer API with the session ID generated in the first call. Here, the
    * answer generation happens in the context of the search results from the
-   * first search call. Multi-turn Search feature is currently at private GA
-   * stage. Please use v1alpha or v1beta version instead before we launch this
-   * feature to public GA. Or ask for allowlisting through Google Support team.
+   * first search call.
    *
    * @param string $session
    */

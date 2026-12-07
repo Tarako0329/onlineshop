@@ -20,6 +20,15 @@ namespace Google\Service\Compute;
 class Reservation extends \Google\Collection
 {
   /**
+   * Bare Metal Secure AI.
+   */
+  public const CONFIDENTIAL_COMPUTE_TYPE_CONFIDENTIAL_COMPUTE_TYPE_BMSAI = 'CONFIDENTIAL_COMPUTE_TYPE_BMSAI';
+  /**
+   * Intel Trust Domain Extensions.
+   */
+  public const CONFIDENTIAL_COMPUTE_TYPE_CONFIDENTIAL_COMPUTE_TYPE_TDX = 'CONFIDENTIAL_COMPUTE_TYPE_TDX';
+  public const CONFIDENTIAL_COMPUTE_TYPE_CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED = 'CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED';
+  /**
    * The reserved capacity is made up of densely deployed reservation blocks.
    */
   public const DEPLOYMENT_TYPE_DENSE = 'DENSE';
@@ -100,6 +109,10 @@ class Reservation extends \Google\Collection
    */
   public $commitment;
   /**
+   * @var string
+   */
+  public $confidentialComputeType;
+  /**
    * Output only. [Output Only] Creation timestamp inRFC3339 text format.
    *
    * @var string
@@ -175,6 +188,8 @@ class Reservation extends \Google\Collection
    * @var string
    */
   public $name;
+  protected $paramsType = ReservationParams::class;
+  protected $paramsDataType = '';
   /**
    * Protection tier for the workload which specifies the workload expectations
    * in the event of infrastructure failures at data center (e.g. power and/or
@@ -185,6 +200,8 @@ class Reservation extends \Google\Collection
   public $protectionTier;
   protected $reservationSharingPolicyType = AllocationReservationSharingPolicy::class;
   protected $reservationSharingPolicyDataType = '';
+  protected $resourceMetadataType = ResourceMetadata::class;
+  protected $resourceMetadataDataType = '';
   /**
    * Resource policies to be added to this reservation. The key is defined by
    * user, and the value is resource policy url. This is to define placement
@@ -293,6 +310,20 @@ class Reservation extends \Google\Collection
   public function getCommitment()
   {
     return $this->commitment;
+  }
+  /**
+   * @param self::CONFIDENTIAL_COMPUTE_TYPE_* $confidentialComputeType
+   */
+  public function setConfidentialComputeType($confidentialComputeType)
+  {
+    $this->confidentialComputeType = $confidentialComputeType;
+  }
+  /**
+   * @return self::CONFIDENTIAL_COMPUTE_TYPE_*
+   */
+  public function getConfidentialComputeType()
+  {
+    return $this->confidentialComputeType;
   }
   /**
    * Output only. [Output Only] Creation timestamp inRFC3339 text format.
@@ -490,6 +521,23 @@ class Reservation extends \Google\Collection
     return $this->name;
   }
   /**
+   * Input only. Additional params passed with the request, but not persisted as
+   * part of resource payload.
+   *
+   * @param ReservationParams $params
+   */
+  public function setParams(ReservationParams $params)
+  {
+    $this->params = $params;
+  }
+  /**
+   * @return ReservationParams
+   */
+  public function getParams()
+  {
+    return $this->params;
+  }
+  /**
    * Protection tier for the workload which specifies the workload expectations
    * in the event of infrastructure failures at data center (e.g. power and/or
    * cooling failures).
@@ -525,6 +573,25 @@ class Reservation extends \Google\Collection
   public function getReservationSharingPolicy()
   {
     return $this->reservationSharingPolicy;
+  }
+  /**
+   * Output only. [Output Only] Contains standard resource metadata for an
+   * Allocation resource. It is populated for each instance of the Allocation
+   * resource, and includes the api_version the instance was retrieved through,
+   * and its canonical resource_type name.
+   *
+   * @param ResourceMetadata $resourceMetadata
+   */
+  public function setResourceMetadata(ResourceMetadata $resourceMetadata)
+  {
+    $this->resourceMetadata = $resourceMetadata;
+  }
+  /**
+   * @return ResourceMetadata
+   */
+  public function getResourceMetadata()
+  {
+    return $this->resourceMetadata;
   }
   /**
    * Resource policies to be added to this reservation. The key is defined by

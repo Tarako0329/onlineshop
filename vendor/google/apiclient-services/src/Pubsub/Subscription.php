@@ -58,6 +58,8 @@ class Subscription extends \Google\Collection
   protected $analyticsHubSubscriptionInfoDataType = '';
   protected $bigqueryConfigType = BigQueryConfig::class;
   protected $bigqueryConfigDataType = '';
+  protected $bigtableConfigType = BigtableConfig::class;
+  protected $bigtableConfigDataType = '';
   protected $cloudStorageConfigType = CloudStorageConfig::class;
   protected $cloudStorageConfigDataType = '';
   protected $deadLetterPolicyType = DeadLetterPolicy::class;
@@ -143,9 +145,9 @@ class Subscription extends \Google\Collection
    * Optional. Indicates whether to retain acknowledged messages. If true, then
    * messages are not expunged from the subscription's backlog, even if they are
    * acknowledged, until they fall out of the `message_retention_duration`
-   * window. This must be true if you would like to [`Seek` to a timestamp]
-   * (https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time) in
-   * the past to replay previously-acknowledged messages.
+   * window. This must be true if you would like to [`Seek` to a timestamp](
+   * https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time) in the
+   * past to replay previously-acknowledged messages.
    *
    * @var bool
    */
@@ -162,7 +164,9 @@ class Subscription extends \Google\Collection
   /**
    * Optional. Input only. Immutable. Tag keys/values directly bound to this
    * resource. For example: "123/environment": "production", "123/costCenter":
-   * "marketing"
+   * "marketing" See
+   * https://{$universe.dns_names.final_documentation_domain}/pubsub/docs/tags
+   * for more information on using tags with Pub/Sub resources.
    *
    * @var string[]
    */
@@ -250,6 +254,23 @@ class Subscription extends \Google\Collection
   public function getBigqueryConfig()
   {
     return $this->bigqueryConfig;
+  }
+  /**
+   * Optional. If delivery to Bigtable is used with this subscription, this
+   * field is used to configure it.
+   *
+   * @param BigtableConfig $bigtableConfig
+   */
+  public function setBigtableConfig(BigtableConfig $bigtableConfig)
+  {
+    $this->bigtableConfig = $bigtableConfig;
+  }
+  /**
+   * @return BigtableConfig
+   */
+  public function getBigtableConfig()
+  {
+    return $this->bigtableConfig;
   }
   /**
    * Optional. If delivery to Google Cloud Storage is used with this
@@ -490,9 +511,9 @@ class Subscription extends \Google\Collection
    * Optional. Indicates whether to retain acknowledged messages. If true, then
    * messages are not expunged from the subscription's backlog, even if they are
    * acknowledged, until they fall out of the `message_retention_duration`
-   * window. This must be true if you would like to [`Seek` to a timestamp]
-   * (https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time) in
-   * the past to replay previously-acknowledged messages.
+   * window. This must be true if you would like to [`Seek` to a timestamp](
+   * https://cloud.google.com/pubsub/docs/replay-overview#seek_to_a_time) in the
+   * past to replay previously-acknowledged messages.
    *
    * @param bool $retainAckedMessages
    */
@@ -549,7 +570,9 @@ class Subscription extends \Google\Collection
   /**
    * Optional. Input only. Immutable. Tag keys/values directly bound to this
    * resource. For example: "123/environment": "production", "123/costCenter":
-   * "marketing"
+   * "marketing" See
+   * https://{$universe.dns_names.final_documentation_domain}/pubsub/docs/tags
+   * for more information on using tags with Pub/Sub resources.
    *
    * @param string[] $tags
    */

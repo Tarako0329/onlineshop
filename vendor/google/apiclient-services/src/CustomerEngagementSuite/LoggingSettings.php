@@ -33,9 +33,26 @@ class LoggingSettings extends \Google\Model
   protected $metricAnalysisSettingsDataType = '';
   protected $redactionConfigType = RedactionConfig::class;
   protected $redactionConfigDataType = '';
+  /**
+   * Optional. Whether the app has to say what may be recorded before anything
+   * is kept. When true, a session starts with recording off and stays off until
+   * the client sends SessionInput.recording_control, which then decides every
+   * turn from that point on. This covers audio recording as well as
+   * conversation history, BigQuery export and Cloud Logging. When `false`, the
+   * default, the settings above decide on their own and the client does not
+   * have to send anything.
+   *
+   * @var bool
+   */
+  public $requiredRecordingConsent;
+  protected $unredactedAudioRecordingConfigType = AudioRecordingConfig::class;
+  protected $unredactedAudioRecordingConfigDataType = '';
+  protected $unredactedBigqueryExportSettingsType = BigQueryExportSettings::class;
+  protected $unredactedBigqueryExportSettingsDataType = '';
 
   /**
-   * Optional. Configuration for how audio interactions should be recorded.
+   * Optional. Configuration for how audio interactions should be recorded. The
+   * audio is subject to redaction as configured in RedactionConfig.
    *
    * @param AudioRecordingConfig $audioRecordingConfig
    */
@@ -51,8 +68,8 @@ class LoggingSettings extends \Google\Model
     return $this->audioRecordingConfig;
   }
   /**
-   * Optional. Settings to describe the BigQuery export behaviors for the app.
-   * The conversation data will be exported to BigQuery tables if it is enabled.
+   * Optional. Configures the BigQuery export behaviors for the app. The
+   * conversation data is subject to redaction as configured in RedactionConfig.
    *
    * @param BigQueryExportSettings $bigqueryExportSettings
    */
@@ -150,6 +167,64 @@ class LoggingSettings extends \Google\Model
   public function getRedactionConfig()
   {
     return $this->redactionConfig;
+  }
+  /**
+   * Optional. Whether the app has to say what may be recorded before anything
+   * is kept. When true, a session starts with recording off and stays off until
+   * the client sends SessionInput.recording_control, which then decides every
+   * turn from that point on. This covers audio recording as well as
+   * conversation history, BigQuery export and Cloud Logging. When `false`, the
+   * default, the settings above decide on their own and the client does not
+   * have to send anything.
+   *
+   * @param bool $requiredRecordingConsent
+   */
+  public function setRequiredRecordingConsent($requiredRecordingConsent)
+  {
+    $this->requiredRecordingConsent = $requiredRecordingConsent;
+  }
+  /**
+   * @return bool
+   */
+  public function getRequiredRecordingConsent()
+  {
+    return $this->requiredRecordingConsent;
+  }
+  /**
+   * Optional. Configures an additional recording of unredacted audio. This can
+   * be used to maintain a raw audio copy when audio redaction is enabled,
+   * typically for auditing or monitoring purposes.
+   *
+   * @param AudioRecordingConfig $unredactedAudioRecordingConfig
+   */
+  public function setUnredactedAudioRecordingConfig(AudioRecordingConfig $unredactedAudioRecordingConfig)
+  {
+    $this->unredactedAudioRecordingConfig = $unredactedAudioRecordingConfig;
+  }
+  /**
+   * @return AudioRecordingConfig
+   */
+  public function getUnredactedAudioRecordingConfig()
+  {
+    return $this->unredactedAudioRecordingConfig;
+  }
+  /**
+   * Optional. Configures the BigQuery export behaviors for the app. The
+   * unredacted conversation data will be exported to BigQuery tables if it is
+   * enabled.
+   *
+   * @param BigQueryExportSettings $unredactedBigqueryExportSettings
+   */
+  public function setUnredactedBigqueryExportSettings(BigQueryExportSettings $unredactedBigqueryExportSettings)
+  {
+    $this->unredactedBigqueryExportSettings = $unredactedBigqueryExportSettings;
+  }
+  /**
+   * @return BigQueryExportSettings
+   */
+  public function getUnredactedBigqueryExportSettings()
+  {
+    return $this->unredactedBigqueryExportSettings;
   }
 }
 

@@ -19,8 +19,8 @@ namespace Google\Service\ThreatIntelligenceService;
 
 class ConfigurationDetail extends \Google\Model
 {
-  protected $assetDiscoveryType = AssetDiscoveryConfig::class;
-  protected $assetDiscoveryDataType = '';
+  protected $customThreatScenarioType = CustomThreatScenarioConfig::class;
+  protected $customThreatScenarioDataType = '';
   protected $customerProfileType = CustomerProfileConfig::class;
   protected $customerProfileDataType = '';
   /**
@@ -30,28 +30,28 @@ class ConfigurationDetail extends \Google\Model
    * @var string
    */
   public $detailType;
+  protected $domainConfigurationType = DomainConfiguration::class;
+  protected $domainConfigurationDataType = '';
   protected $domainMonitoringType = DomainMonitoringConfig::class;
   protected $domainMonitoringDataType = '';
-  protected $initialAccessBrokerType = InitialAccessBrokerConfig::class;
-  protected $initialAccessBrokerDataType = '';
   protected $technologyWatchlistType = TechnologyWatchListConfig::class;
   protected $technologyWatchlistDataType = '';
 
   /**
-   * Asset Discovery detail config.
+   * Custom Threat Scenario detail config.
    *
-   * @param AssetDiscoveryConfig $assetDiscovery
+   * @param CustomThreatScenarioConfig $customThreatScenario
    */
-  public function setAssetDiscovery(AssetDiscoveryConfig $assetDiscovery)
+  public function setCustomThreatScenario(CustomThreatScenarioConfig $customThreatScenario)
   {
-    $this->assetDiscovery = $assetDiscovery;
+    $this->customThreatScenario = $customThreatScenario;
   }
   /**
-   * @return AssetDiscoveryConfig
+   * @return CustomThreatScenarioConfig
    */
-  public function getAssetDiscovery()
+  public function getCustomThreatScenario()
   {
-    return $this->assetDiscovery;
+    return $this->customThreatScenario;
   }
   /**
    * Customer Profile detail config.
@@ -87,6 +87,22 @@ class ConfigurationDetail extends \Google\Model
     return $this->detailType;
   }
   /**
+   * Domain Configuration detail config.
+   *
+   * @param DomainConfiguration $domainConfiguration
+   */
+  public function setDomainConfiguration(DomainConfiguration $domainConfiguration)
+  {
+    $this->domainConfiguration = $domainConfiguration;
+  }
+  /**
+   * @return DomainConfiguration
+   */
+  public function getDomainConfiguration()
+  {
+    return $this->domainConfiguration;
+  }
+  /**
    * Domain Monitoring detail config.
    *
    * @param DomainMonitoringConfig $domainMonitoring
@@ -101,22 +117,6 @@ class ConfigurationDetail extends \Google\Model
   public function getDomainMonitoring()
   {
     return $this->domainMonitoring;
-  }
-  /**
-   * Initial Access Broker (IAB) detail config.
-   *
-   * @param InitialAccessBrokerConfig $initialAccessBroker
-   */
-  public function setInitialAccessBroker(InitialAccessBrokerConfig $initialAccessBroker)
-  {
-    $this->initialAccessBroker = $initialAccessBroker;
-  }
-  /**
-   * @return InitialAccessBrokerConfig
-   */
-  public function getInitialAccessBroker()
-  {
-    return $this->initialAccessBroker;
   }
   /**
    * Technology Watchlist detail config.
